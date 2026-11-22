@@ -1,0 +1,87 @@
+{
+  "fecha": "2026-11-22T07:54:47",
+  "modelo_base": "dccuchile/bert-base-spanish-wwm-cased",
+  "intenciones": [
+    "saludo",
+    "agendar_cita",
+    "cancelar_cita",
+    "reprogramar_cita",
+    "consultar_especialidades",
+    "consultar_agenda_medico",
+    "despedida",
+    "derivar_recepcion"
+  ],
+  "hiperparametros": {
+    "tasa_aprendizaje": 3e-05,
+    "tamano_lote": 16,
+    "max_longitud": 64,
+    "epocas_maximas": 10,
+    "paciencia": 3,
+    "decaimiento_pesos": 0.01,
+    "proporcion_calentamiento": 0.1
+  },
+  "dispositivo": "cpu",
+  "versiones": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.24.0"
+  },
+  "frases": {
+    "total": 384,
+    "entrenamiento": 281,
+    "validacion": 32,
+    "prueba": 71
+  },
+  "mejor_epoca": 5,
+  "mejor_f1_macro_validacion": 0.9127,
+  "duracion_segundos": 110.1,
+  "historial": [
+    {
+      "epoca": 1,
+      "perdida_entrenamiento": 1.9981,
+      "f1_macro_validacion": 0.4017,
+      "accuracy_validacion": 0.4688
+    },
+    {
+      "epoca": 2,
+      "perdida_entrenamiento": 1.2992,
+      "f1_macro_validacion": 0.8537,
+      "accuracy_validacion": 0.8438
+    },
+    {
+      "epoca": 3,
+      "perdida_entrenamiento": 0.5653,
+      "f1_macro_validacion": 0.8187,
+      "accuracy_validacion": 0.8125
+    },
+    {
+      "epoca": 4,
+      "perdida_entrenamiento": 0.2052,
+      "f1_macro_validacion": 0.8857,
+      "accuracy_validacion": 0.9062
+    },
+    {
+      "epoca": 5,
+      "perdida_entrenamiento": 0.0604,
+      "f1_macro_validacion": 0.9127,
+      "accuracy_validacion": 0.9375
+    },
+    {
+      "epoca": 6,
+      "perdida_entrenamiento": 0.0255,
+      "f1_macro_validacion": 0.8857,
+      "accuracy_validacion": 0.9062
+    },
+    {
+      "epoca": 7,
+      "perdida_entrenamiento": 0.017,
+      "f1_macro_validacion": 0.9127,
+      "accuracy_validacion": 0.9375
+    },
+    {
+      "epoca": 8,
+      "perdida_entrenamiento": 0.0142,
+      "f1_macro_validacion": 0.9127,
+      "accuracy_validacion": 0.9375
+    }
+  ]
+}

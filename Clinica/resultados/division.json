@@ -1,0 +1,1550 @@
+{
+  "semilla": 42,
+  "tamanos": {
+    "entrenamiento": 281,
+    "validacion": 32,
+    "prueba": 71
+  },
+  "entrenamiento": [
+    {
+      "texto": "hola",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenos días",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenas noches",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola bot",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "holi",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, ¿qué tal?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, buenas tardes",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, buenas noches",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "saludos cordiales",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola doctor",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola chatbot",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenas tardes doctor",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenas noches clínica",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "aló",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, ¿cómo están?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buen día",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenas",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola hola",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "qué hay, buenas tardes",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, ¿alguien por aquí?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, ¿me escuchas?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, ¿estás ahí?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "quiero sacar una cita médica",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "reservar cita para mañana",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito ver a un doctor",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero programar una atención médica",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito que me atienda un especialista",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "busco agendar una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero reservar un turno",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "separar una cita por favor",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "deseo sacar turno con un médico",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero atenderme en el hospital",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "solicito una cita para esta semana",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "agendar turno",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero generar una reserva",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito pasar por consulta",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "programar cita de atención",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito apartar un horario",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "separar turno médico",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero tomar una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito reservar una fecha para atención",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "solicitar agendamiento de cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero apuntarme para una consulta",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "me gustaría sacar una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quisiera pedir una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "pedir cita con pediatría",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero una consulta con cardiología",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero una cita con el oftalmólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero atenderme en medicina general",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "me siento mal y necesito un médico",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "tengo dolor y quiero que me vea un doctor",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "hacer una reserva de cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "crear una cita nueva",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quisiera una cita para el lunes",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "me pueden dar una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero agendar una consulta para mi hijo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "consulta con un cardiólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero ver al dermatólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito un turno con el oftalmólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "sacar cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "me duele el estómago, necesito atención",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "tengo fiebre y quiero ver a un médico",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "deseo una cita nueva",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "agendar consulta",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "cita con el Dr. Carlos Perez el viernes",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito pediatría el lunes, mi dni es 45678912",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "una cita de odontología a las 4 y media",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "mi DNI es 70123456 y quiero una cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero turno con el Dr. Salazar el 2 de diciembre a las 11",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito una cita con la Dra. Rosa Huamán",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "pedir cita de cardio para el miércoles 10am",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero cancelar mi turno",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no podré asistir a mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "anular reserva médica",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "borrar mi cita de hoy",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "necesito eliminar mi agendamiento",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero dar de baja mi consulta",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "por favor anular mi turno",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero retirar mi reserva",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "necesito suspender mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "deseo cancelar mi atención",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancélame la cita médica",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero deshacer la cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quitar mi nombre de la agenda",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "anular mi cita de mañana",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "suspender mi consulta de hoy",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "ya no requiero la cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancela eso por favor",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "eliminar mi turno definitivamente",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "necesito cancelar mi hora",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "tuve un imprevisto y no podré ir",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "surgió un imprevisto, cancela mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero anular mi consulta médica",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancelar la reserva que hice",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "por favor elimina mi turno",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no podré acudir a la consulta",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "me es imposible asistir a la cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancelar mi cita del lunes",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero cancelar la cita con el doctor",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "desisto de la cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancela mi consulta con el especialista",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero anular la cita que saqué",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no asistiré a mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancelación de cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero la cancelación de mi turno",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no necesito más la cita, anúlala",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "anular",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "olvida mi cita, cancélala",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero cancelar la cita de odontología",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "anula mi cita con la Dra. Carmen Flores",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no podré ir a mi cita del viernes, cancélala",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "necesito cambiar la fecha de mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "deseo mover mi consulta para otro día",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿puedo cambiar el horario de mi atención?",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero postergar mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito modificar mi reserva médica",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero atrasar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "reprogramar consulta con el doctor",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito otra fecha para mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿pueden pasar mi cita para más tarde?",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero cambiar mi turno para la próxima semana",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito ajustar el horario de mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "deseo cambiar de turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "mover cita agendada",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "retrasar mi atención médica",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "modificar fecha de consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito reubicar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "adelantar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero reagendar mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero cambiar mi cita para otro día",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "pasar mi consulta a otra fecha",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambia mi cita a la tarde",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero una hora diferente para mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "me confundí de día, quiero cambiar la cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "reagendar mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "posponer mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "aplazar mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar mi cita al lunes",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero adelantar mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "no puedo en ese horario, cámbialo por favor",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "otra hora para mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar la hora de mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "pasar la cita a la tarde",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "reprogramación de cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero otro día para mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero cambiar mi cita para el viernes a las 3 pm",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "mi dni es 70123456, quiero reprogramar mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿qué especialidades tienen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿cuáles son las especialidades médicas?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "quiero saber qué especialistas hay",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen cardiólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay atención en pediatría?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "dime las áreas del hospital",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "ver lista de especialidades",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿con qué doctores cuentan?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿atiende medicina general?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué tipos de consultas hay?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen dermatólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "especialidades que brindan",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay consultorio de oftalmología?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "ver áreas médicas",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen ginecología?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay dentista?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿atienden odontología?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿cuentan con traumatólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay psicólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué especialistas atienden?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿en qué áreas atiende la clínica?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "servicios de la clínica",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿cuáles son las especialidades disponibles?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué tipo de doctores tienen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen otorrino?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "médicos disponibles en la clínica",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen pediatra?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay ginecólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿atiende algún cardiólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué especialidades ofrecen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "cuáles son mis citas de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "muéstrame mi agenda",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "qué pacientes tengo asignados",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "revisar mi horario de atención",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "dime mis citas pendientes",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "quiero ver mi lista de pacientes",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿tengo pacientes agendados hoy?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mostrar mi itinerario médico",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "agenda médica del día",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "ver mis pacientes de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "cuáles son mis turnos",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "consultar mi cronograma",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "quiero ver mis citas programadas",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "lista de atenciones de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mis pacientes de la fecha",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "ver mi programación diaria",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "quiero consultar mis horarios de atención",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "muéstrame los pacientes de mi turno",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "ver citas asignadas a mi nombre",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mi agenda de mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mis citas de la semana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "pacientes que debo atender",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "agenda del doctor",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "próximas citas de mis pacientes",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "qué citas me quedan hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "lista de pacientes para mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "horario de pacientes de esta semana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "a qué pacientes atiendo esta tarde",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mis citas de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "citas del día de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mis pacientes de esta semana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "dime qué pacientes tengo programados",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "pacientes de mi consultorio hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mi horario de consultas de mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿cuántos pacientes tengo hoy?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "listado de mis citas del día",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿qué pacientes atiendo el viernes?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿a quién atiendo primero hoy?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "los pacientes que atiendo en la mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿a quiénes atiendo hoy en mi consultorio?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "soy médico, ¿a quién me toca atender?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "adiós",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "hasta luego",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "chau",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "chao",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "nos vemos",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "muchas gracias por tu ayuda",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "eso sería todo, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "listo, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "bye",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "hasta pronto",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "gracias, hasta luego",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "ok gracias, adiós",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "ya terminé, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "perfecto, muchas gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "gracias por atenderme",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "hasta mañana",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "nos vemos luego",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "adiós y gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "ya está, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "bueno, chau",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "hasta la próxima",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "gracias por la información",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "quiero hablar con una persona",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "comunícame con recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "pásame con alguien de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es el teléfono de recepción?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "necesito que me atienda una persona real",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "contactar con admisión",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero hablar con la recepcionista",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "número de contacto de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿a qué número puedo llamar?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "necesito ayuda de un humano",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "el bot no me ayuda, quiero hablar con alguien",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero comunicarme con admisión",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "tengo una duda que el chat no resuelve",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cómo me comunico con la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿tienen whatsapp?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero hacer un reclamo",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuánto cuesta la consulta?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿aceptan mi seguro?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "precio de la consulta",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿a qué hora abren?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero hablar con un encargado",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "atención al cliente",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "pásame con un asesor por favor",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿en qué dirección están ubicados?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cómo llego a la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿atienden los domingos?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿hasta qué hora atiende la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "horario de la recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿qué formas de pago aceptan?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿puedo pagar con tarjeta?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿trabajan con EPS?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es el costo de una consulta?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero información de tarifas",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "necesito hablar con un asesor humano",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿con quién puedo hablar sobre una factura?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "conéctame con un agente",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿a qué hora atiende recepción?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿la clínica atiende los feriados?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿hasta qué hora atienden en admisión?",
+      "intencion": "derivar_recepcion"
+    }
+  ],
+  "validacion": [
+    {
+      "texto": "qué tal",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hey",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "holaaa",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "necesito atención médica",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "reservar consulta médica",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito cita con dermatología",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "cita con el pediatra para mi hija",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "hacer cita médica",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "reservar dermatología para el 25 de noviembre",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "cancela la cita que tengo",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no voy a poder ir al hospital",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "borrar mi turno agendado",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "faltaré a mi cita, cancélala",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancela mi turno del 20/11",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cambiar día de cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar mi hora de atención",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "modificar los datos de mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "mover mi turno para la mañana",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿qué servicios médicos ofrecen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "quiero ver qué doctores trabajan ahí",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué médicos trabajan en la clínica?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "revisar mis consultas",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "qué consultas tengo hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "mi agenda",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿a quiénes atiendo en la tarde?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿atiendo a alguien esta tarde?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "gracias, eso es todo",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "que tengas un buen día",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "quiero hablar con un operador",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero llamar a la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "no me entiendes, quiero un asesor",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero dejar una queja",
+      "intencion": "derivar_recepcion"
+    }
+  ],
+  "prueba": [
+    {
+      "texto": "buenas tardes",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "saludos",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola buenas",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, buenos días",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hey hola",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "necesito agendar un turno",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quisiera una consulta",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "¿puedo programar un chequeo?",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "sacar turno para el doctor",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero que me revisen",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero registrar una nueva cita",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "requiero una cita urgente",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito ir al dentista",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "pedir hora con un especialista",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "cita con el médico general",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "turno con el odontólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero una cita de cardiología para mañana a las 10",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero sacar cita con la doctora Lucía Fernández",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "agendar oftalmología pasado mañana a las 9",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "cita en medicina general para el jueves",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "ya no podré asistir al doctor",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "eliminar la reserva a mi nombre",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no asistiré a la consulta",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "deseo abortar el agendamiento",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "cancelar turno médico",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "dar de baja el turno reservado",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "ya no quiero la cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "por favor anula mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "ya no voy a asistir",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "dar de baja mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no iré a la consulta",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "mi dni es 70123456, cancela mi cita",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero reprogramar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero que mi cita sea otro día",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar horario de mi cita confirmada",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito un nuevo horario para mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito otro horario para mi cita",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "trasladar mi turno a otro día",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "pasar mi cita a otro día",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "reprogramar mi consulta con el Dr. Perez para mañana",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "pasar mi cita de dermatología al 30 de noviembre",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "mover mi turno al lunes a las 10",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿qué doctores atienden en el hospital?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "muéstrame las áreas de atención",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "mostrar especialidades disponibles",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "lista de médicos y especialidades",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen neurólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "información de especialidades",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿cuentan con oftalmólogo?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué médicos tienen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "ver mis turnos del día",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "dime a quién atiendo hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "quiénes son mis pacientes hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "qué pacientes me tocan esta semana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "revisar mi agenda",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "ver mi agenda médica",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "pacientes que atiendo mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "a quién atiendo mañana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "agenda de hoy",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "no necesito nada más, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "eso es todo por hoy",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "me despido",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "muy amable, hasta luego",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "gracias, que tenga buena tarde",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "listo, eso era todo",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "necesito hablar con un humano",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "derívame a recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "teléfono de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es el horario de atención de la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿dónde queda la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "necesito información sobre pagos",
+      "intencion": "derivar_recepcion"
+    }
+  ]
+}

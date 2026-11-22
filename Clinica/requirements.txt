@@ -1,7 +1,11 @@
+# Motor NLP en producción: BETO afinado (PyTorch + Transformers) y extractor de entidades (spaCy EntityRuler)
+# torch en versión CPU (Railway no tiene GPU): el índice extra evita descargar las librerías de CUDA
+--extra-index-url https://download.pytorch.org/whl/cpu
 fastapi==0.143.3
 uvicorn==0.54.0
 pydantic==2.14.1
-scikit-learn==1.9.1
+torch==2.15.0
+transformers==5.24.0
+huggingface_hub==2.4.0
 spacy==3.8.16
-# Modelo de español de spaCy (preprocesamiento.py); se instala desde su release oficial
-es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+pymysql==2.2.8

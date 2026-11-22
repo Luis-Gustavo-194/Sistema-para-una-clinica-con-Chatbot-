@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Modelo BETO afinado (~420 MB): se publica en Hugging Face Hub (subir_modelo.py)
+modelo_beto/
+.pytest_cache/

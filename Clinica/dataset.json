@@ -1,297 +1,2208 @@
 {
+  "version": 2,
+  "descripcion": "Corpus del asistente virtual: frases por intención con sus entidades marcadas (inicio inclusive, fin exclusivo). Los valores de fecha se resolvieron con la fecha de referencia.",
+  "fecha_referencia": "2026-11-16",
+  "entidades": [
+    "especialidad",
+    "medico",
+    "fecha",
+    "hora",
+    "dni"
+  ],
   "intenciones": [
     {
       "etiqueta": "saludo",
-      "patrones": [
-        "hola",
-        "buenos días",
-        "buenas tardes",
-        "buenas noches",
-        "qué tal",
-        "saludos",
-        "hola bot",
-        "hey",
-        "hola buenas",
-        "holi",
-        "holaaa",
-        "hola, ¿qué tal?",
-        "hola, buenas tardes",
-        "hola, buenos días",
-        "hola, buenas noches",
-        "saludos cordiales",
-        "hola doctor",
-        "hola chatbot",
-        "buenas tardes doctor",
-        "buenas noches clínica",
-        "hey hola",
-        "aló",
-        "hola, ¿cómo están?"
+      "ejemplos": [
+        {
+          "texto": "hola",
+          "entidades": []
+        },
+        {
+          "texto": "buenos días",
+          "entidades": []
+        },
+        {
+          "texto": "buenas tardes",
+          "entidades": []
+        },
+        {
+          "texto": "buenas noches",
+          "entidades": []
+        },
+        {
+          "texto": "qué tal",
+          "entidades": []
+        },
+        {
+          "texto": "saludos",
+          "entidades": []
+        },
+        {
+          "texto": "hola bot",
+          "entidades": []
+        },
+        {
+          "texto": "hey",
+          "entidades": []
+        },
+        {
+          "texto": "hola buenas",
+          "entidades": []
+        },
+        {
+          "texto": "holi",
+          "entidades": []
+        },
+        {
+          "texto": "holaaa",
+          "entidades": []
+        },
+        {
+          "texto": "hola, ¿qué tal?",
+          "entidades": []
+        },
+        {
+          "texto": "hola, buenas tardes",
+          "entidades": []
+        },
+        {
+          "texto": "hola, buenos días",
+          "entidades": []
+        },
+        {
+          "texto": "hola, buenas noches",
+          "entidades": []
+        },
+        {
+          "texto": "saludos cordiales",
+          "entidades": []
+        },
+        {
+          "texto": "hola doctor",
+          "entidades": []
+        },
+        {
+          "texto": "hola chatbot",
+          "entidades": []
+        },
+        {
+          "texto": "buenas tardes doctor",
+          "entidades": []
+        },
+        {
+          "texto": "buenas noches clínica",
+          "entidades": []
+        },
+        {
+          "texto": "hey hola",
+          "entidades": []
+        },
+        {
+          "texto": "aló",
+          "entidades": []
+        },
+        {
+          "texto": "hola, ¿cómo están?",
+          "entidades": []
+        },
+        {
+          "texto": "buen día",
+          "entidades": []
+        },
+        {
+          "texto": "buenas",
+          "entidades": []
+        },
+        {
+          "texto": "hola hola",
+          "entidades": []
+        },
+        {
+          "texto": "qué hay, buenas tardes",
+          "entidades": []
+        },
+        {
+          "texto": "hola, ¿alguien por aquí?",
+          "entidades": []
+        },
+        {
+          "texto": "hola, ¿me escuchas?",
+          "entidades": []
+        },
+        {
+          "texto": "hola, ¿estás ahí?",
+          "entidades": []
+        }
       ]
     },
     {
       "etiqueta": "agendar_cita",
-      "patrones": [
-        "quiero sacar una cita médica",
-        "necesito agendar un turno",
-        "quisiera una consulta",
-        "reservar cita para mañana",
-        "necesito ver a un doctor",
-        "quiero programar una atención médica",
-        "necesito que me atienda un especialista",
-        "busco agendar una cita",
-        "quiero reservar un turno",
-        "necesito atención médica",
-        "separar una cita por favor",
-        "deseo sacar turno con un médico",
-        "quiero atenderme en el hospital",
-        "solicito una cita para esta semana",
-        "¿puedo programar un chequeo?",
-        "necesito cita",
-        "agendar turno",
-        "reservar consulta médica",
-        "quiero generar una reserva",
-        "necesito pasar por consulta",
-        "sacar turno para el doctor",
-        "quiero que me revisen",
-        "programar cita de atención",
-        "quiero registrar una nueva cita",
-        "necesito apartar un horario",
-        "separar turno médico",
-        "quiero tomar una cita",
-        "necesito reservar una fecha para atención",
-        "solicitar agendamiento de cita",
-        "requiero una cita urgente",
-        "quiero apuntarme para una consulta",
-        "me gustaría sacar una cita",
-        "quisiera pedir una cita",
-        "pedir cita con pediatría",
-        "quiero una consulta con cardiología",
-        "necesito cita con dermatología",
-        "quiero una cita con el oftalmólogo",
-        "necesito ir al dentista",
-        "quiero atenderme en medicina general",
-        "me siento mal y necesito un médico",
-        "tengo dolor y quiero que me vea un doctor",
-        "hacer una reserva de cita",
-        "crear una cita nueva",
-        "pedir hora con un especialista",
-        "quisiera una cita para el lunes",
-        "me pueden dar una cita",
-        "quiero agendar una consulta para mi hijo",
-        "cita con el pediatra para mi hija",
-        "consulta con un cardiólogo",
-        "quiero ver al dermatólogo",
-        "necesito un turno con el oftalmólogo",
-        "cita con el médico general",
-        "turno con el odontólogo",
-        "hacer cita médica",
-        "sacar cita",
-        "quiero cita",
-        "me duele el estómago, necesito atención",
-        "tengo fiebre y quiero ver a un médico",
-        "deseo una cita nueva",
-        "agendar consulta"
+      "ejemplos": [
+        {
+          "texto": "quiero sacar una cita médica",
+          "entidades": []
+        },
+        {
+          "texto": "necesito agendar un turno",
+          "entidades": []
+        },
+        {
+          "texto": "quisiera una consulta",
+          "entidades": []
+        },
+        {
+          "texto": "reservar cita para mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 19,
+              "fin": 25,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "necesito ver a un doctor",
+          "entidades": []
+        },
+        {
+          "texto": "quiero programar una atención médica",
+          "entidades": []
+        },
+        {
+          "texto": "necesito que me atienda un especialista",
+          "entidades": []
+        },
+        {
+          "texto": "busco agendar una cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero reservar un turno",
+          "entidades": []
+        },
+        {
+          "texto": "necesito atención médica",
+          "entidades": []
+        },
+        {
+          "texto": "separar una cita por favor",
+          "entidades": []
+        },
+        {
+          "texto": "deseo sacar turno con un médico",
+          "entidades": []
+        },
+        {
+          "texto": "quiero atenderme en el hospital",
+          "entidades": []
+        },
+        {
+          "texto": "solicito una cita para esta semana",
+          "entidades": []
+        },
+        {
+          "texto": "¿puedo programar un chequeo?",
+          "entidades": []
+        },
+        {
+          "texto": "necesito cita",
+          "entidades": []
+        },
+        {
+          "texto": "agendar turno",
+          "entidades": []
+        },
+        {
+          "texto": "reservar consulta médica",
+          "entidades": []
+        },
+        {
+          "texto": "quiero generar una reserva",
+          "entidades": []
+        },
+        {
+          "texto": "necesito pasar por consulta",
+          "entidades": []
+        },
+        {
+          "texto": "sacar turno para el doctor",
+          "entidades": []
+        },
+        {
+          "texto": "quiero que me revisen",
+          "entidades": []
+        },
+        {
+          "texto": "programar cita de atención",
+          "entidades": []
+        },
+        {
+          "texto": "quiero registrar una nueva cita",
+          "entidades": []
+        },
+        {
+          "texto": "necesito apartar un horario",
+          "entidades": []
+        },
+        {
+          "texto": "separar turno médico",
+          "entidades": []
+        },
+        {
+          "texto": "quiero tomar una cita",
+          "entidades": []
+        },
+        {
+          "texto": "necesito reservar una fecha para atención",
+          "entidades": []
+        },
+        {
+          "texto": "solicitar agendamiento de cita",
+          "entidades": []
+        },
+        {
+          "texto": "requiero una cita urgente",
+          "entidades": []
+        },
+        {
+          "texto": "quiero apuntarme para una consulta",
+          "entidades": []
+        },
+        {
+          "texto": "me gustaría sacar una cita",
+          "entidades": []
+        },
+        {
+          "texto": "quisiera pedir una cita",
+          "entidades": []
+        },
+        {
+          "texto": "pedir cita con pediatría",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 15,
+              "fin": 24,
+              "valor": "Pediatría"
+            }
+          ]
+        },
+        {
+          "texto": "quiero una consulta con cardiología",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 24,
+              "fin": 35,
+              "valor": "Cardiologia"
+            }
+          ]
+        },
+        {
+          "texto": "necesito cita con dermatología",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 18,
+              "fin": 30,
+              "valor": "Dermatología"
+            }
+          ]
+        },
+        {
+          "texto": "quiero una cita con el oftalmólogo",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 23,
+              "fin": 34,
+              "valor": "Oftalmología"
+            }
+          ]
+        },
+        {
+          "texto": "necesito ir al dentista",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 15,
+              "fin": 23,
+              "valor": "Odontología"
+            }
+          ]
+        },
+        {
+          "texto": "quiero atenderme en medicina general",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 20,
+              "fin": 36,
+              "valor": "Medicina General"
+            }
+          ]
+        },
+        {
+          "texto": "me siento mal y necesito un médico",
+          "entidades": []
+        },
+        {
+          "texto": "tengo dolor y quiero que me vea un doctor",
+          "entidades": []
+        },
+        {
+          "texto": "hacer una reserva de cita",
+          "entidades": []
+        },
+        {
+          "texto": "crear una cita nueva",
+          "entidades": []
+        },
+        {
+          "texto": "pedir hora con un especialista",
+          "entidades": []
+        },
+        {
+          "texto": "quisiera una cita para el lunes",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 26,
+              "fin": 31,
+              "valor": "2026-11-23"
+            }
+          ]
+        },
+        {
+          "texto": "me pueden dar una cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero agendar una consulta para mi hijo",
+          "entidades": []
+        },
+        {
+          "texto": "cita con el pediatra para mi hija",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 12,
+              "fin": 20,
+              "valor": "Pediatría"
+            }
+          ]
+        },
+        {
+          "texto": "consulta con un cardiólogo",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 16,
+              "fin": 26,
+              "valor": "Cardiologia"
+            }
+          ]
+        },
+        {
+          "texto": "quiero ver al dermatólogo",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 14,
+              "fin": 25,
+              "valor": "Dermatología"
+            }
+          ]
+        },
+        {
+          "texto": "necesito un turno con el oftalmólogo",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 25,
+              "fin": 36,
+              "valor": "Oftalmología"
+            }
+          ]
+        },
+        {
+          "texto": "cita con el médico general",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 12,
+              "fin": 26,
+              "valor": "Medicina General"
+            }
+          ]
+        },
+        {
+          "texto": "turno con el odontólogo",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 13,
+              "fin": 23,
+              "valor": "Odontología"
+            }
+          ]
+        },
+        {
+          "texto": "hacer cita médica",
+          "entidades": []
+        },
+        {
+          "texto": "sacar cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero cita",
+          "entidades": []
+        },
+        {
+          "texto": "me duele el estómago, necesito atención",
+          "entidades": []
+        },
+        {
+          "texto": "tengo fiebre y quiero ver a un médico",
+          "entidades": []
+        },
+        {
+          "texto": "deseo una cita nueva",
+          "entidades": []
+        },
+        {
+          "texto": "agendar consulta",
+          "entidades": []
+        },
+        {
+          "texto": "quiero una cita de cardiología para mañana a las 10",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 19,
+              "fin": 30,
+              "valor": "Cardiologia"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 36,
+              "fin": 42,
+              "valor": "2026-11-17"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 43,
+              "fin": 51,
+              "valor": "10:00"
+            }
+          ]
+        },
+        {
+          "texto": "cita con el Dr. Carlos Perez el viernes",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 12,
+              "fin": 28,
+              "valor": "Carlos Perez"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 32,
+              "fin": 39,
+              "valor": "2026-11-20"
+            }
+          ]
+        },
+        {
+          "texto": "necesito pediatría el lunes, mi dni es 45678912",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 9,
+              "fin": 18,
+              "valor": "Pediatría"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 22,
+              "fin": 27,
+              "valor": "2026-11-23"
+            },
+            {
+              "tipo": "dni",
+              "inicio": 39,
+              "fin": 47,
+              "valor": "45678912"
+            }
+          ]
+        },
+        {
+          "texto": "quiero sacar cita con la doctora Lucía Fernández",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 25,
+              "fin": 48,
+              "valor": "Lucía Fernández Paredes"
+            }
+          ]
+        },
+        {
+          "texto": "reservar dermatología para el 25 de noviembre",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 9,
+              "fin": 21,
+              "valor": "Dermatología"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 30,
+              "fin": 45,
+              "valor": "2026-11-25"
+            }
+          ]
+        },
+        {
+          "texto": "una cita de odontología a las 4 y media",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 12,
+              "fin": 23,
+              "valor": "Odontología"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 24,
+              "fin": 39,
+              "valor": "16:30"
+            }
+          ]
+        },
+        {
+          "texto": "mi DNI es 70123456 y quiero una cita",
+          "entidades": [
+            {
+              "tipo": "dni",
+              "inicio": 10,
+              "fin": 18,
+              "valor": "70123456"
+            }
+          ]
+        },
+        {
+          "texto": "agendar oftalmología pasado mañana a las 9",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 8,
+              "fin": 20,
+              "valor": "Oftalmología"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 21,
+              "fin": 34,
+              "valor": "2026-11-18"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 35,
+              "fin": 42,
+              "valor": "09:00"
+            }
+          ]
+        },
+        {
+          "texto": "cita en medicina general para el jueves",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 8,
+              "fin": 24,
+              "valor": "Medicina General"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 33,
+              "fin": 39,
+              "valor": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "texto": "quiero turno con el Dr. Salazar el 2 de diciembre a las 11",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 20,
+              "fin": 31,
+              "valor": "Jorge Salazar Mendoza"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 35,
+              "fin": 49,
+              "valor": "2026-12-02"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 50,
+              "fin": 58,
+              "valor": "11:00"
+            }
+          ]
+        },
+        {
+          "texto": "necesito una cita con la Dra. Rosa Huamán",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 25,
+              "fin": 41,
+              "valor": "Rosa Huamán Castillo"
+            }
+          ]
+        },
+        {
+          "texto": "pedir cita de cardio para el miércoles 10am",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 14,
+              "fin": 20,
+              "valor": "Cardiologia"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 29,
+              "fin": 38,
+              "valor": "2026-11-18"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 39,
+              "fin": 43,
+              "valor": "10:00"
+            }
+          ]
+        }
       ]
     },
     {
       "etiqueta": "cancelar_cita",
-      "patrones": [
-        "quiero cancelar mi turno",
-        "no podré asistir a mi cita",
-        "anular reserva médica",
-        "borrar mi cita de hoy",
-        "necesito eliminar mi agendamiento",
-        "quiero dar de baja mi consulta",
-        "cancela la cita que tengo",
-        "no voy a poder ir al hospital",
-        "por favor anular mi turno",
-        "quiero retirar mi reserva",
-        "necesito suspender mi cita",
-        "deseo cancelar mi atención",
-        "cancélame la cita médica",
-        "borrar mi turno agendado",
-        "ya no podré asistir al doctor",
-        "eliminar la reserva a mi nombre",
-        "quiero deshacer la cita",
-        "no asistiré a la consulta",
-        "quitar mi nombre de la agenda",
-        "anular mi cita de mañana",
-        "deseo abortar el agendamiento",
-        "suspender mi consulta de hoy",
-        "ya no requiero la cita",
-        "cancelar turno médico",
-        "dar de baja el turno reservado",
-        "ya no quiero la cita",
-        "cancela eso por favor",
-        "eliminar mi turno definitivamente",
-        "por favor anula mi cita",
-        "necesito cancelar mi hora",
-        "tuve un imprevisto y no podré ir",
-        "surgió un imprevisto, cancela mi cita",
-        "quiero anular mi consulta médica",
-        "cancelar la reserva que hice",
-        "por favor elimina mi turno",
-        "no podré acudir a la consulta",
-        "me es imposible asistir a la cita",
-        "cancelar mi cita del lunes",
-        "quiero cancelar la cita con el doctor",
-        "desisto de la cita",
-        "ya no voy a asistir",
-        "cancela mi consulta con el especialista",
-        "quiero anular la cita que saqué",
-        "faltaré a mi cita, cancélala",
-        "dar de baja mi cita",
-        "no asistiré a mi cita",
-        "no iré a la consulta",
-        "cancelación de cita",
-        "quiero la cancelación de mi turno",
-        "no necesito más la cita, anúlala",
-        "anular",
-        "olvida mi cita, cancélala"
+      "ejemplos": [
+        {
+          "texto": "quiero cancelar mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "no podré asistir a mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "anular reserva médica",
+          "entidades": []
+        },
+        {
+          "texto": "borrar mi cita de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 18,
+              "fin": 21,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "necesito eliminar mi agendamiento",
+          "entidades": []
+        },
+        {
+          "texto": "quiero dar de baja mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "cancela la cita que tengo",
+          "entidades": []
+        },
+        {
+          "texto": "no voy a poder ir al hospital",
+          "entidades": []
+        },
+        {
+          "texto": "por favor anular mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "quiero retirar mi reserva",
+          "entidades": []
+        },
+        {
+          "texto": "necesito suspender mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "deseo cancelar mi atención",
+          "entidades": []
+        },
+        {
+          "texto": "cancélame la cita médica",
+          "entidades": []
+        },
+        {
+          "texto": "borrar mi turno agendado",
+          "entidades": []
+        },
+        {
+          "texto": "ya no podré asistir al doctor",
+          "entidades": []
+        },
+        {
+          "texto": "eliminar la reserva a mi nombre",
+          "entidades": []
+        },
+        {
+          "texto": "quiero deshacer la cita",
+          "entidades": []
+        },
+        {
+          "texto": "no asistiré a la consulta",
+          "entidades": []
+        },
+        {
+          "texto": "quitar mi nombre de la agenda",
+          "entidades": []
+        },
+        {
+          "texto": "anular mi cita de mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 18,
+              "fin": 24,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "deseo abortar el agendamiento",
+          "entidades": []
+        },
+        {
+          "texto": "suspender mi consulta de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 25,
+              "fin": 28,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "ya no requiero la cita",
+          "entidades": []
+        },
+        {
+          "texto": "cancelar turno médico",
+          "entidades": []
+        },
+        {
+          "texto": "dar de baja el turno reservado",
+          "entidades": []
+        },
+        {
+          "texto": "ya no quiero la cita",
+          "entidades": []
+        },
+        {
+          "texto": "cancela eso por favor",
+          "entidades": []
+        },
+        {
+          "texto": "eliminar mi turno definitivamente",
+          "entidades": []
+        },
+        {
+          "texto": "por favor anula mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "necesito cancelar mi hora",
+          "entidades": []
+        },
+        {
+          "texto": "tuve un imprevisto y no podré ir",
+          "entidades": []
+        },
+        {
+          "texto": "surgió un imprevisto, cancela mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero anular mi consulta médica",
+          "entidades": []
+        },
+        {
+          "texto": "cancelar la reserva que hice",
+          "entidades": []
+        },
+        {
+          "texto": "por favor elimina mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "no podré acudir a la consulta",
+          "entidades": []
+        },
+        {
+          "texto": "me es imposible asistir a la cita",
+          "entidades": []
+        },
+        {
+          "texto": "cancelar mi cita del lunes",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 21,
+              "fin": 26,
+              "valor": "2026-11-23"
+            }
+          ]
+        },
+        {
+          "texto": "quiero cancelar la cita con el doctor",
+          "entidades": []
+        },
+        {
+          "texto": "desisto de la cita",
+          "entidades": []
+        },
+        {
+          "texto": "ya no voy a asistir",
+          "entidades": []
+        },
+        {
+          "texto": "cancela mi consulta con el especialista",
+          "entidades": []
+        },
+        {
+          "texto": "quiero anular la cita que saqué",
+          "entidades": []
+        },
+        {
+          "texto": "faltaré a mi cita, cancélala",
+          "entidades": []
+        },
+        {
+          "texto": "dar de baja mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "no asistiré a mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "no iré a la consulta",
+          "entidades": []
+        },
+        {
+          "texto": "cancelación de cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero la cancelación de mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "no necesito más la cita, anúlala",
+          "entidades": []
+        },
+        {
+          "texto": "anular",
+          "entidades": []
+        },
+        {
+          "texto": "olvida mi cita, cancélala",
+          "entidades": []
+        },
+        {
+          "texto": "quiero cancelar la cita de odontología",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 27,
+              "fin": 38,
+              "valor": "Odontología"
+            }
+          ]
+        },
+        {
+          "texto": "anula mi cita con la Dra. Carmen Flores",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 21,
+              "fin": 39,
+              "valor": "Carmen Flores Díaz"
+            }
+          ]
+        },
+        {
+          "texto": "mi dni es 70123456, cancela mi cita",
+          "entidades": [
+            {
+              "tipo": "dni",
+              "inicio": 10,
+              "fin": 18,
+              "valor": "70123456"
+            }
+          ]
+        },
+        {
+          "texto": "cancela mi turno del 20/11",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 21,
+              "fin": 26,
+              "valor": "2026-11-20"
+            }
+          ]
+        },
+        {
+          "texto": "no podré ir a mi cita del viernes, cancélala",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 26,
+              "fin": 33,
+              "valor": "2026-11-20"
+            }
+          ]
+        }
       ]
     },
     {
       "etiqueta": "reprogramar_cita",
-      "patrones": [
-        "necesito cambiar la fecha de mi cita",
-        "quiero reprogramar mi turno",
-        "deseo mover mi consulta para otro día",
-        "¿puedo cambiar el horario de mi atención?",
-        "quiero postergar mi cita",
-        "necesito modificar mi reserva médica",
-        "quiero atrasar mi turno",
-        "cambiar día de cita",
-        "reprogramar consulta con el doctor",
-        "necesito otra fecha para mi cita",
-        "¿pueden pasar mi cita para más tarde?",
-        "quiero cambiar mi turno para la próxima semana",
-        "necesito ajustar el horario de mi cita",
-        "deseo cambiar de turno",
-        "mover cita agendada",
-        "retrasar mi atención médica",
-        "modificar fecha de consulta",
-        "quiero que mi cita sea otro día",
-        "necesito reubicar mi turno",
-        "cambiar horario de mi cita confirmada",
-        "adelantar mi turno",
-        "cambiar mi hora de atención",
-        "modificar los datos de mi cita",
-        "quiero reagendar mi consulta",
-        "necesito un nuevo horario para mi cita",
-        "quiero cambiar mi cita para otro día",
-        "pasar mi consulta a otra fecha",
-        "cambia mi cita a la tarde",
-        "necesito otro horario para mi cita",
-        "quiero una hora diferente para mi consulta",
-        "me confundí de día, quiero cambiar la cita",
-        "reagendar mi cita",
-        "posponer mi consulta",
-        "aplazar mi cita",
-        "trasladar mi turno a otro día",
-        "cambiar mi cita al lunes",
-        "quiero adelantar mi consulta",
-        "mover mi turno para la mañana",
-        "no puedo en ese horario, cámbialo por favor",
-        "otra hora para mi cita",
-        "cambiar la hora de mi consulta",
-        "pasar la cita a la tarde",
-        "pasar mi cita a otro día",
-        "reprogramación de cita",
-        "quiero otro día para mi consulta"
+      "ejemplos": [
+        {
+          "texto": "necesito cambiar la fecha de mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero reprogramar mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "deseo mover mi consulta para otro día",
+          "entidades": []
+        },
+        {
+          "texto": "¿puedo cambiar el horario de mi atención?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero postergar mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "necesito modificar mi reserva médica",
+          "entidades": []
+        },
+        {
+          "texto": "quiero atrasar mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "cambiar día de cita",
+          "entidades": []
+        },
+        {
+          "texto": "reprogramar consulta con el doctor",
+          "entidades": []
+        },
+        {
+          "texto": "necesito otra fecha para mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "¿pueden pasar mi cita para más tarde?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero cambiar mi turno para la próxima semana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 29,
+              "fin": 46,
+              "valor": "2026-11-23"
+            }
+          ]
+        },
+        {
+          "texto": "necesito ajustar el horario de mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "deseo cambiar de turno",
+          "entidades": []
+        },
+        {
+          "texto": "mover cita agendada",
+          "entidades": []
+        },
+        {
+          "texto": "retrasar mi atención médica",
+          "entidades": []
+        },
+        {
+          "texto": "modificar fecha de consulta",
+          "entidades": []
+        },
+        {
+          "texto": "quiero que mi cita sea otro día",
+          "entidades": []
+        },
+        {
+          "texto": "necesito reubicar mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "cambiar horario de mi cita confirmada",
+          "entidades": []
+        },
+        {
+          "texto": "adelantar mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "cambiar mi hora de atención",
+          "entidades": []
+        },
+        {
+          "texto": "modificar los datos de mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero reagendar mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "necesito un nuevo horario para mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero cambiar mi cita para otro día",
+          "entidades": []
+        },
+        {
+          "texto": "pasar mi consulta a otra fecha",
+          "entidades": []
+        },
+        {
+          "texto": "cambia mi cita a la tarde",
+          "entidades": []
+        },
+        {
+          "texto": "necesito otro horario para mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero una hora diferente para mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "me confundí de día, quiero cambiar la cita",
+          "entidades": []
+        },
+        {
+          "texto": "reagendar mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "posponer mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "aplazar mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "trasladar mi turno a otro día",
+          "entidades": []
+        },
+        {
+          "texto": "cambiar mi cita al lunes",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 19,
+              "fin": 24,
+              "valor": "2026-11-23"
+            }
+          ]
+        },
+        {
+          "texto": "quiero adelantar mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "mover mi turno para la mañana",
+          "entidades": []
+        },
+        {
+          "texto": "no puedo en ese horario, cámbialo por favor",
+          "entidades": []
+        },
+        {
+          "texto": "otra hora para mi cita",
+          "entidades": []
+        },
+        {
+          "texto": "cambiar la hora de mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "pasar la cita a la tarde",
+          "entidades": []
+        },
+        {
+          "texto": "pasar mi cita a otro día",
+          "entidades": []
+        },
+        {
+          "texto": "reprogramación de cita",
+          "entidades": []
+        },
+        {
+          "texto": "quiero otro día para mi consulta",
+          "entidades": []
+        },
+        {
+          "texto": "quiero cambiar mi cita para el viernes a las 3 pm",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 31,
+              "fin": 38,
+              "valor": "2026-11-20"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 45,
+              "fin": 49,
+              "valor": "15:00"
+            }
+          ]
+        },
+        {
+          "texto": "reprogramar mi consulta con el Dr. Perez para mañana",
+          "entidades": [
+            {
+              "tipo": "medico",
+              "inicio": 31,
+              "fin": 40,
+              "valor": "Carlos Perez"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 46,
+              "fin": 52,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "pasar mi cita de dermatología al 30 de noviembre",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 17,
+              "fin": 29,
+              "valor": "Dermatología"
+            },
+            {
+              "tipo": "fecha",
+              "inicio": 33,
+              "fin": 48,
+              "valor": "2026-11-30"
+            }
+          ]
+        },
+        {
+          "texto": "mover mi turno al lunes a las 10",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 18,
+              "fin": 23,
+              "valor": "2026-11-23"
+            },
+            {
+              "tipo": "hora",
+              "inicio": 24,
+              "fin": 32,
+              "valor": "10:00"
+            }
+          ]
+        },
+        {
+          "texto": "mi dni es 70123456, quiero reprogramar mi cita",
+          "entidades": [
+            {
+              "tipo": "dni",
+              "inicio": 10,
+              "fin": 18,
+              "valor": "70123456"
+            }
+          ]
+        }
       ]
     },
     {
       "etiqueta": "consultar_especialidades",
-      "patrones": [
-        "¿qué especialidades tienen?",
-        "¿qué doctores atienden en el hospital?",
-        "muéstrame las áreas de atención",
-        "¿cuáles son las especialidades médicas?",
-        "quiero saber qué especialistas hay",
-        "¿tienen cardiólogo?",
-        "¿hay atención en pediatría?",
-        "dime las áreas del hospital",
-        "¿qué servicios médicos ofrecen?",
-        "ver lista de especialidades",
-        "¿con qué doctores cuentan?",
-        "mostrar especialidades disponibles",
-        "¿atiende medicina general?",
-        "¿qué tipos de consultas hay?",
-        "lista de médicos y especialidades",
-        "¿tienen dermatólogo?",
-        "quiero ver qué doctores trabajan ahí",
-        "especialidades que brindan",
-        "¿hay consultorio de oftalmología?",
-        "ver áreas médicas",
-        "¿tienen ginecología?",
-        "¿hay dentista?",
-        "¿atienden odontología?",
-        "¿tienen neurólogo?",
-        "¿cuentan con traumatólogo?",
-        "¿hay psicólogo?",
-        "¿qué especialistas atienden?",
-        "¿qué médicos trabajan en la clínica?",
-        "¿en qué áreas atiende la clínica?",
-        "servicios de la clínica",
-        "¿cuáles son las especialidades disponibles?",
-        "información de especialidades",
-        "¿qué tipo de doctores tienen?",
-        "¿tienen otorrino?",
-        "médicos disponibles en la clínica",
-        "¿tienen pediatra?",
-        "¿hay ginecólogo?",
-        "¿atiende algún cardiólogo?",
-        "¿cuentan con oftalmólogo?",
-        "¿qué especialidades ofrecen?",
-        "¿qué médicos tienen?"
+      "ejemplos": [
+        {
+          "texto": "¿qué especialidades tienen?",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué doctores atienden en el hospital?",
+          "entidades": []
+        },
+        {
+          "texto": "muéstrame las áreas de atención",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuáles son las especialidades médicas?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero saber qué especialistas hay",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen cardiólogo?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 8,
+              "fin": 18,
+              "valor": "Cardiologia"
+            }
+          ]
+        },
+        {
+          "texto": "¿hay atención en pediatría?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 17,
+              "fin": 26,
+              "valor": "Pediatría"
+            }
+          ]
+        },
+        {
+          "texto": "dime las áreas del hospital",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué servicios médicos ofrecen?",
+          "entidades": []
+        },
+        {
+          "texto": "ver lista de especialidades",
+          "entidades": []
+        },
+        {
+          "texto": "¿con qué doctores cuentan?",
+          "entidades": []
+        },
+        {
+          "texto": "mostrar especialidades disponibles",
+          "entidades": []
+        },
+        {
+          "texto": "¿atiende medicina general?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 9,
+              "fin": 25,
+              "valor": "Medicina General"
+            }
+          ]
+        },
+        {
+          "texto": "¿qué tipos de consultas hay?",
+          "entidades": []
+        },
+        {
+          "texto": "lista de médicos y especialidades",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen dermatólogo?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 8,
+              "fin": 19,
+              "valor": "Dermatología"
+            }
+          ]
+        },
+        {
+          "texto": "quiero ver qué doctores trabajan ahí",
+          "entidades": []
+        },
+        {
+          "texto": "especialidades que brindan",
+          "entidades": []
+        },
+        {
+          "texto": "¿hay consultorio de oftalmología?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 20,
+              "fin": 32,
+              "valor": "Oftalmología"
+            }
+          ]
+        },
+        {
+          "texto": "ver áreas médicas",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen ginecología?",
+          "entidades": []
+        },
+        {
+          "texto": "¿hay dentista?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 5,
+              "fin": 13,
+              "valor": "Odontología"
+            }
+          ]
+        },
+        {
+          "texto": "¿atienden odontología?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 10,
+              "fin": 21,
+              "valor": "Odontología"
+            }
+          ]
+        },
+        {
+          "texto": "¿tienen neurólogo?",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuentan con traumatólogo?",
+          "entidades": []
+        },
+        {
+          "texto": "¿hay psicólogo?",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué especialistas atienden?",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué médicos trabajan en la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "¿en qué áreas atiende la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "servicios de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuáles son las especialidades disponibles?",
+          "entidades": []
+        },
+        {
+          "texto": "información de especialidades",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué tipo de doctores tienen?",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen otorrino?",
+          "entidades": []
+        },
+        {
+          "texto": "médicos disponibles en la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen pediatra?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 8,
+              "fin": 16,
+              "valor": "Pediatría"
+            }
+          ]
+        },
+        {
+          "texto": "¿hay ginecólogo?",
+          "entidades": []
+        },
+        {
+          "texto": "¿atiende algún cardiólogo?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 15,
+              "fin": 25,
+              "valor": "Cardiologia"
+            }
+          ]
+        },
+        {
+          "texto": "¿cuentan con oftalmólogo?",
+          "entidades": [
+            {
+              "tipo": "especialidad",
+              "inicio": 13,
+              "fin": 24,
+              "valor": "Oftalmología"
+            }
+          ]
+        },
+        {
+          "texto": "¿qué especialidades ofrecen?",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué médicos tienen?",
+          "entidades": []
+        }
       ]
     },
     {
       "etiqueta": "consultar_agenda_medico",
-      "patrones": [
-        "cuáles son mis citas de hoy",
-        "muéstrame mi agenda",
-        "qué pacientes tengo asignados",
-        "ver mis turnos del día",
-        "revisar mi horario de atención",
-        "dime mis citas pendientes",
-        "quiero ver mi lista de pacientes",
-        "¿tengo pacientes agendados hoy?",
-        "revisar mis consultas",
-        "mostrar mi itinerario médico",
-        "agenda médica del día",
-        "ver mis pacientes de hoy",
-        "dime a quién atiendo hoy",
-        "cuáles son mis turnos",
-        "consultar mi cronograma",
-        "quiero ver mis citas programadas",
-        "lista de atenciones de hoy",
-        "mis pacientes de la fecha",
-        "qué consultas tengo hoy",
-        "ver mi programación diaria",
-        "quiero consultar mis horarios de atención",
-        "muéstrame los pacientes de mi turno",
-        "quiénes son mis pacientes hoy",
-        "ver citas asignadas a mi nombre",
-        "mi agenda de mañana",
-        "qué pacientes me tocan esta semana",
-        "mis citas de la semana",
-        "pacientes que debo atender",
-        "agenda del doctor",
-        "revisar mi agenda",
-        "próximas citas de mis pacientes",
-        "ver mi agenda médica",
-        "qué citas me quedan hoy",
-        "lista de pacientes para mañana",
-        "horario de pacientes de esta semana",
-        "a qué pacientes atiendo esta tarde",
-        "mis citas de hoy",
-        "citas del día de hoy",
-        "pacientes que atiendo mañana",
-        "a quién atiendo mañana",
-        "mi agenda",
-        "agenda de hoy",
-        "mis pacientes de esta semana"
+      "ejemplos": [
+        {
+          "texto": "cuáles son mis citas de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 24,
+              "fin": 27,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "muéstrame mi agenda",
+          "entidades": []
+        },
+        {
+          "texto": "qué pacientes tengo asignados",
+          "entidades": []
+        },
+        {
+          "texto": "ver mis turnos del día",
+          "entidades": []
+        },
+        {
+          "texto": "revisar mi horario de atención",
+          "entidades": []
+        },
+        {
+          "texto": "dime mis citas pendientes",
+          "entidades": []
+        },
+        {
+          "texto": "quiero ver mi lista de pacientes",
+          "entidades": []
+        },
+        {
+          "texto": "¿tengo pacientes agendados hoy?",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 27,
+              "fin": 30,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "revisar mis consultas",
+          "entidades": []
+        },
+        {
+          "texto": "mostrar mi itinerario médico",
+          "entidades": []
+        },
+        {
+          "texto": "agenda médica del día",
+          "entidades": []
+        },
+        {
+          "texto": "ver mis pacientes de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 21,
+              "fin": 24,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "dime a quién atiendo hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 21,
+              "fin": 24,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "cuáles son mis turnos",
+          "entidades": []
+        },
+        {
+          "texto": "consultar mi cronograma",
+          "entidades": []
+        },
+        {
+          "texto": "quiero ver mis citas programadas",
+          "entidades": []
+        },
+        {
+          "texto": "lista de atenciones de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 23,
+              "fin": 26,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "mis pacientes de la fecha",
+          "entidades": []
+        },
+        {
+          "texto": "qué consultas tengo hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 20,
+              "fin": 23,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "ver mi programación diaria",
+          "entidades": []
+        },
+        {
+          "texto": "quiero consultar mis horarios de atención",
+          "entidades": []
+        },
+        {
+          "texto": "muéstrame los pacientes de mi turno",
+          "entidades": []
+        },
+        {
+          "texto": "quiénes son mis pacientes hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 26,
+              "fin": 29,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "ver citas asignadas a mi nombre",
+          "entidades": []
+        },
+        {
+          "texto": "mi agenda de mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 13,
+              "fin": 19,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "qué pacientes me tocan esta semana",
+          "entidades": []
+        },
+        {
+          "texto": "mis citas de la semana",
+          "entidades": []
+        },
+        {
+          "texto": "pacientes que debo atender",
+          "entidades": []
+        },
+        {
+          "texto": "agenda del doctor",
+          "entidades": []
+        },
+        {
+          "texto": "revisar mi agenda",
+          "entidades": []
+        },
+        {
+          "texto": "próximas citas de mis pacientes",
+          "entidades": []
+        },
+        {
+          "texto": "ver mi agenda médica",
+          "entidades": []
+        },
+        {
+          "texto": "qué citas me quedan hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 20,
+              "fin": 23,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "lista de pacientes para mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 24,
+              "fin": 30,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "horario de pacientes de esta semana",
+          "entidades": []
+        },
+        {
+          "texto": "a qué pacientes atiendo esta tarde",
+          "entidades": []
+        },
+        {
+          "texto": "mis citas de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 13,
+              "fin": 16,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "citas del día de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 17,
+              "fin": 20,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "pacientes que atiendo mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 22,
+              "fin": 28,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "a quién atiendo mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 16,
+              "fin": 22,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "mi agenda",
+          "entidades": []
+        },
+        {
+          "texto": "agenda de hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 10,
+              "fin": 13,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "mis pacientes de esta semana",
+          "entidades": []
+        },
+        {
+          "texto": "¿a quiénes atiendo en la tarde?",
+          "entidades": []
+        },
+        {
+          "texto": "dime qué pacientes tengo programados",
+          "entidades": []
+        },
+        {
+          "texto": "pacientes de mi consultorio hoy",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 28,
+              "fin": 31,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "mi horario de consultas de mañana",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 27,
+              "fin": 33,
+              "valor": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "texto": "¿cuántos pacientes tengo hoy?",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 25,
+              "fin": 28,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "listado de mis citas del día",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué pacientes atiendo el viernes?",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 26,
+              "fin": 33,
+              "valor": "2026-11-20"
+            }
+          ]
+        },
+        {
+          "texto": "¿a quién atiendo primero hoy?",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 25,
+              "fin": 28,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "los pacientes que atiendo en la mañana",
+          "entidades": []
+        },
+        {
+          "texto": "¿atiendo a alguien esta tarde?",
+          "entidades": []
+        },
+        {
+          "texto": "¿a quiénes atiendo hoy en mi consultorio?",
+          "entidades": [
+            {
+              "tipo": "fecha",
+              "inicio": 19,
+              "fin": 22,
+              "valor": "2026-11-16"
+            }
+          ]
+        },
+        {
+          "texto": "soy médico, ¿a quién me toca atender?",
+          "entidades": []
+        }
+      ]
+    },
+    {
+      "etiqueta": "despedida",
+      "ejemplos": [
+        {
+          "texto": "adiós",
+          "entidades": []
+        },
+        {
+          "texto": "hasta luego",
+          "entidades": []
+        },
+        {
+          "texto": "chau",
+          "entidades": []
+        },
+        {
+          "texto": "chao",
+          "entidades": []
+        },
+        {
+          "texto": "nos vemos",
+          "entidades": []
+        },
+        {
+          "texto": "gracias, eso es todo",
+          "entidades": []
+        },
+        {
+          "texto": "muchas gracias por tu ayuda",
+          "entidades": []
+        },
+        {
+          "texto": "eso sería todo, gracias",
+          "entidades": []
+        },
+        {
+          "texto": "listo, gracias",
+          "entidades": []
+        },
+        {
+          "texto": "bye",
+          "entidades": []
+        },
+        {
+          "texto": "hasta pronto",
+          "entidades": []
+        },
+        {
+          "texto": "que tengas un buen día",
+          "entidades": []
+        },
+        {
+          "texto": "gracias, hasta luego",
+          "entidades": []
+        },
+        {
+          "texto": "ok gracias, adiós",
+          "entidades": []
+        },
+        {
+          "texto": "ya terminé, gracias",
+          "entidades": []
+        },
+        {
+          "texto": "no necesito nada más, gracias",
+          "entidades": []
+        },
+        {
+          "texto": "eso es todo por hoy",
+          "entidades": []
+        },
+        {
+          "texto": "perfecto, muchas gracias",
+          "entidades": []
+        },
+        {
+          "texto": "gracias por atenderme",
+          "entidades": []
+        },
+        {
+          "texto": "me despido",
+          "entidades": []
+        },
+        {
+          "texto": "hasta mañana",
+          "entidades": []
+        },
+        {
+          "texto": "nos vemos luego",
+          "entidades": []
+        },
+        {
+          "texto": "adiós y gracias",
+          "entidades": []
+        },
+        {
+          "texto": "ya está, gracias",
+          "entidades": []
+        },
+        {
+          "texto": "muy amable, hasta luego",
+          "entidades": []
+        },
+        {
+          "texto": "gracias, que tenga buena tarde",
+          "entidades": []
+        },
+        {
+          "texto": "bueno, chau",
+          "entidades": []
+        },
+        {
+          "texto": "hasta la próxima",
+          "entidades": []
+        },
+        {
+          "texto": "gracias por la información",
+          "entidades": []
+        },
+        {
+          "texto": "listo, eso era todo",
+          "entidades": []
+        }
+      ]
+    },
+    {
+      "etiqueta": "derivar_recepcion",
+      "ejemplos": [
+        {
+          "texto": "quiero hablar con una persona",
+          "entidades": []
+        },
+        {
+          "texto": "comunícame con recepción",
+          "entidades": []
+        },
+        {
+          "texto": "necesito hablar con un humano",
+          "entidades": []
+        },
+        {
+          "texto": "quiero hablar con un operador",
+          "entidades": []
+        },
+        {
+          "texto": "pásame con alguien de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuál es el teléfono de recepción?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero llamar a la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "necesito que me atienda una persona real",
+          "entidades": []
+        },
+        {
+          "texto": "no me entiendes, quiero un asesor",
+          "entidades": []
+        },
+        {
+          "texto": "contactar con admisión",
+          "entidades": []
+        },
+        {
+          "texto": "quiero hablar con la recepcionista",
+          "entidades": []
+        },
+        {
+          "texto": "número de contacto de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿a qué número puedo llamar?",
+          "entidades": []
+        },
+        {
+          "texto": "necesito ayuda de un humano",
+          "entidades": []
+        },
+        {
+          "texto": "el bot no me ayuda, quiero hablar con alguien",
+          "entidades": []
+        },
+        {
+          "texto": "derívame a recepción",
+          "entidades": []
+        },
+        {
+          "texto": "quiero comunicarme con admisión",
+          "entidades": []
+        },
+        {
+          "texto": "tengo una duda que el chat no resuelve",
+          "entidades": []
+        },
+        {
+          "texto": "¿cómo me comunico con la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "teléfono de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿tienen whatsapp?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero hacer un reclamo",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuánto cuesta la consulta?",
+          "entidades": []
+        },
+        {
+          "texto": "¿aceptan mi seguro?",
+          "entidades": []
+        },
+        {
+          "texto": "precio de la consulta",
+          "entidades": []
+        },
+        {
+          "texto": "¿a qué hora abren?",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuál es el horario de atención de la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "¿dónde queda la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "necesito información sobre pagos",
+          "entidades": []
+        },
+        {
+          "texto": "quiero hablar con un encargado",
+          "entidades": []
+        },
+        {
+          "texto": "atención al cliente",
+          "entidades": []
+        },
+        {
+          "texto": "pásame con un asesor por favor",
+          "entidades": []
+        },
+        {
+          "texto": "¿en qué dirección están ubicados?",
+          "entidades": []
+        },
+        {
+          "texto": "¿cómo llego a la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "¿atienden los domingos?",
+          "entidades": []
+        },
+        {
+          "texto": "¿hasta qué hora atiende la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "horario de la recepción",
+          "entidades": []
+        },
+        {
+          "texto": "¿qué formas de pago aceptan?",
+          "entidades": []
+        },
+        {
+          "texto": "¿puedo pagar con tarjeta?",
+          "entidades": []
+        },
+        {
+          "texto": "¿trabajan con EPS?",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuál es el costo de una consulta?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero información de tarifas",
+          "entidades": []
+        },
+        {
+          "texto": "necesito hablar con un asesor humano",
+          "entidades": []
+        },
+        {
+          "texto": "¿con quién puedo hablar sobre una factura?",
+          "entidades": []
+        },
+        {
+          "texto": "quiero dejar una queja",
+          "entidades": []
+        },
+        {
+          "texto": "conéctame con un agente",
+          "entidades": []
+        },
+        {
+          "texto": "¿a qué hora atiende recepción?",
+          "entidades": []
+        },
+        {
+          "texto": "¿la clínica atiende los feriados?",
+          "entidades": []
+        },
+        {
+          "texto": "¿hasta qué hora atienden en admisión?",
+          "entidades": []
+        }
       ]
     }
   ]

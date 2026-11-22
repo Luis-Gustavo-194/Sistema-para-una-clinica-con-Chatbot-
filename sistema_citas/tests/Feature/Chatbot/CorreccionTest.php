@@ -127,4 +127,34 @@ class CorreccionTest extends TestCase
         $this->assertStringContainsString('Estás identificado con tu sesión', $r['respuesta']);
         $this->assertSame(['Cardiología', 'Pediatría'], $this->valores($r));
     }
+
+    public function test_atras_desde_el_resumen_vuelve_a_pedir_el_dni(): void
+    {
+        $this->llegarAlResumen();
+
+        $r = $this->chat('atrás');
+        $this->assertStringContainsString('escribe tu número de DNI', $r['respuesta']);
+
+        $r = $this->chat('11111111');
+        $this->assertStringContainsString('Revisa los datos de tu cita', $r['respuesta']);
+    }
+
+    public function test_en_el_paso_del_dni_se_puede_corregir_el_horario(): void
+    {
+        $this->chat('cita con la dra ríos mañana a las 10');
+
+        $r = $this->chat('mejor a las 11:30');
+
+        $this->assertStringContainsString('Perfecto, actualicé los datos. Para reservar el 17/11/2026 a las 11:30 AM', $r['respuesta']);
+    }
+
+    public function test_atras_en_el_primer_paso_repite_las_especialidades(): void
+    {
+        $this->chat('quiero una cita');
+
+        $r = $this->chat('atrás');
+
+        $this->assertStringContainsString('Estás en el primer paso', $r['respuesta']);
+        $this->assertSame(['Cardiología', 'Pediatría'], $this->valores($r));
+    }
 }

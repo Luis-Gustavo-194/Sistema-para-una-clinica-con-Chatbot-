@@ -82,11 +82,11 @@ class ChatbotFlujosTest extends TestCase
         return $res->json();
     }
 
-    private function agendar(string $dni, string $navegador = 'A'): array
+    // HU10: especialidad → médico → horario; el DNI se pide después de elegir el horario
+    private function agendar(string $navegador = 'A'): array
     {
         $this->intencion = 'agendar_cita';
         $this->enviar('quiero una cita', $navegador);
-        $this->enviar($dni, $navegador);
         $this->enviar('Cardiología', $navegador);
 
         return $this->enviar('1', $navegador); // médico id 1 -> devuelve horarios
@@ -94,9 +94,11 @@ class ChatbotFlujosTest extends TestCase
 
     public function test_agendar_y_horarios_ocupados_no_se_ofrecen(): void
     {
-        $r = $this->agendar('11111111');
+        $r = $this->agendar();
         $this->assertSame(['10:00 AM', '11:30 AM'], array_column($r['opciones'], 'texto'));
         $r = $this->enviar('1');
+        $this->assertStringContainsString('escribe tu número de DNI', $r['respuesta']); // el DNI va después del horario
+        $r = $this->enviar('11111111');
         $this->assertStringContainsString('Revisa los datos de tu cita', $r['respuesta']); // resumen antes de guardar
         $this->assertSame(0, Cita::count());
         $r = $this->enviar('confirmar');
@@ -113,7 +115,7 @@ class ChatbotFlujosTest extends TestCase
         ]);
 
         // Otro navegador/paciente: el turno de las 10:00 ya no se ofrece y no se puede forzar
-        $r = $this->agendar('22222222', 'B');
+        $r = $this->agendar('B');
         $this->assertSame(['11:30 AM'], array_column($r['opciones'], 'texto'));
         $r = $this->enviar('2', 'B'); // no se ofreció: no se puede forzar
         $this->assertStringContainsString('Horario no válido', $r['respuesta']);
@@ -134,7 +136,6 @@ class ChatbotFlujosTest extends TestCase
     {
         $this->intencion = 'agendar_cita';
         $this->enviar('cita');
-        $this->enviar('11111111');
         $this->enviar('Cardiología');
         $r = $this->enviar('2'); // médico de Pediatría
         $this->assertStringContainsString('Opción incorrecta', $r['respuesta']);
@@ -194,7 +195,7 @@ class ChatbotFlujosTest extends TestCase
 
     public function test_choque_en_carrera_ofrece_horarios_alternativos(): void
     {
-        $this->agendar('11111111'); // ofrece 1 y 2
+        $this->agendar(); // ofrece 1 y 2
         // Mientras elige, otro paciente toma las 10:00
         Cita::create(['paciente_id' => 2, 'medico_id' => 1, 'fecha' => $this->manana, 'hora_inicio' => '10:00:00', 'hora_fin' => '10:30:00', 'estado' => 'Pendiente']);
         // Al elegirlo ya se comprueba que siga libre, antes del resumen
@@ -212,6 +213,7 @@ class ChatbotFlujosTest extends TestCase
 
         // Elegir una alternativa de otro día reserva esa fecha
         $this->enviar('2');
+        $this->enviar('11111111');
         $r = $this->enviar('confirmar');
         $this->assertStringContainsString('agendada exitosamente', $r['respuesta']);
         $this->assertDatabaseHas('citas', ['paciente_id' => 1, 'fecha' => $pasado, 'hora_inicio' => '10:00:00', 'canal' => 'chatbot']);
@@ -220,7 +222,7 @@ class ChatbotFlujosTest extends TestCase
     public function test_sin_alternativas_ofrece_otro_medico_de_la_especialidad(): void
     {
         DB::table('medicos')->insert(['id' => 3, 'usuario_id' => 3, 'especialidad_id' => 1, 'colegiatura' => 'CMP-3', 'nombres' => 'Eva', 'apellidos' => 'Luna']);
-        $this->agendar('11111111');
+        $this->agendar();
         // El Dr. Ríos se queda sin ningún turno libre en los próximos días
         DB::table('horarios_medicos')->where('medico_id', 1)->delete();
         Cita::create(['paciente_id' => 2, 'medico_id' => 1, 'fecha' => $this->manana, 'hora_inicio' => '10:00:00', 'hora_fin' => '10:30:00', 'estado' => 'Pendiente']);
@@ -257,7 +259,7 @@ class ChatbotFlujosTest extends TestCase
 
         Http::fake(['127.0.0.1:8001/*' => fn () => throw new ConnectionException('down')]);
         $r = $this->enviar('hola');
-        $this->assertStringContainsString('apagado', $r['respuesta']);
+        $this->assertStringContainsString('no responde', $r['respuesta']);
     }
 
     public function test_middleware_de_roles(): void
@@ -297,8 +299,7 @@ class ChatbotFlujosTest extends TestCase
         DB::table('especialidades')->where('id', 2)->update(['estado' => 0]);
 
         $this->intencion = 'agendar_cita';
-        $this->enviar('cita');
-        $r = $this->enviar('11111111');
+        $r = $this->enviar('cita');
         $this->assertSame(['Cardiología'], array_column($r['opciones'], 'valor'));
         $r = $this->enviar('Pediatría');
         $this->assertStringContainsString('No contamos con esa especialidad', $r['respuesta']);
@@ -339,7 +340,6 @@ class ChatbotFlujosTest extends TestCase
 
         $this->intencion = 'agendar_cita';
         $this->enviar('cita');
-        $this->enviar('11111111');
         $this->enviar('Cardiología');
         $r = $this->enviar((string) $sinHorario);
         $this->assertStringContainsString('aún no tiene horarios', $r['respuesta']);
@@ -351,7 +351,6 @@ class ChatbotFlujosTest extends TestCase
 
         $this->intencion = 'agendar_cita';
         $this->enviar('cita');
-        $this->enviar('11111111');
         $r = $this->enviar('Cardiología');
         $this->assertSame(['1'], array_column($r['opciones'], 'valor'));
         $r = $this->enviar((string) $inactivo);

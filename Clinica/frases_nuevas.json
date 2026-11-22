@@ -1,0 +1,293 @@
+{
+  "descripcion": "Frases que el modelo nunca vio (no están en dataset.json). Sirven para probar la generalización del clasificador y del extractor. Las fechas esperadas se calculan con fecha_referencia.",
+  "fecha_referencia": "2026-11-16",
+  "frases": [
+    {
+      "texto": "holis, ¿hay alguien ahí?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "muy buenas tardes, asistente",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hola, buen día para todos",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "buenas, ¿qué tal todo?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "quisiera que me den una cita con el dermatólogo el jueves a las 11",
+      "intencion": "agendar_cita",
+      "entidades": {
+        "especialidad": "Dermatología",
+        "fecha": "2026-11-19",
+        "hora": "11:00"
+      }
+    },
+    {
+      "texto": "me gustaría separar un turno con la Dra. Carmen Flores",
+      "intencion": "agendar_cita",
+      "entidades": {
+        "medico": "Carmen Flores Díaz"
+      }
+    },
+    {
+      "texto": "mi hijo necesita ver al pediatra, mi dni es 47852369",
+      "intencion": "agendar_cita",
+      "entidades": {
+        "especialidad": "Pediatría",
+        "dni": "47852369"
+      }
+    },
+    {
+      "texto": "tengo dolor de muelas, quiero ir al dentista mañana",
+      "intencion": "agendar_cita",
+      "entidades": {
+        "especialidad": "Odontología",
+        "fecha": "2026-11-17"
+      }
+    },
+    {
+      "texto": "por motivos de trabajo no llegaré, anula mi consulta",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "quiero que borren mi cita del 20 de noviembre",
+      "intencion": "cancelar_cita",
+      "entidades": {
+        "fecha": "2026-11-20"
+      }
+    },
+    {
+      "texto": "ya no iré con el Dr. Perez, cancélenla",
+      "intencion": "cancelar_cita",
+      "entidades": {
+        "medico": "Carlos Perez"
+      }
+    },
+    {
+      "texto": "elimina la reserva que tengo para el lunes",
+      "intencion": "cancelar_cita",
+      "entidades": {
+        "fecha": "2026-11-23"
+      }
+    },
+    {
+      "texto": "¿me pueden mover la cita para el sábado?",
+      "intencion": "reprogramar_cita",
+      "entidades": {
+        "fecha": "2026-11-21"
+      }
+    },
+    {
+      "texto": "necesito cambiar mi cita de oftalmología a otra hora",
+      "intencion": "reprogramar_cita",
+      "entidades": {
+        "especialidad": "Oftalmología"
+      }
+    },
+    {
+      "texto": "se me cruzó otro compromiso, quiero otra fecha para mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "pasa mi turno a las 4 de la tarde",
+      "intencion": "reprogramar_cita",
+      "entidades": {
+        "hora": "16:00"
+      }
+    },
+    {
+      "texto": "¿qué especialistas tienen disponibles en la clínica?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿hay algún oculista?",
+      "intencion": "consultar_especialidades",
+      "entidades": {
+        "especialidad": "Oftalmología"
+      }
+    },
+    {
+      "texto": "quisiera conocer las especialidades que atienden",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿cuentan con dermatología en el hospital?",
+      "intencion": "consultar_especialidades",
+      "entidades": {
+        "especialidad": "Dermatología"
+      }
+    },
+    {
+      "texto": "doctor aquí, muéstrame los pacientes que tengo hoy",
+      "intencion": "consultar_agenda_medico",
+      "entidades": {
+        "fecha": "2026-11-16"
+      }
+    },
+    {
+      "texto": "¿cuántas consultas me tocan mañana?",
+      "intencion": "consultar_agenda_medico",
+      "entidades": {
+        "fecha": "2026-11-17"
+      }
+    },
+    {
+      "texto": "enséñame mi agenda de la semana",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿a qué pacientes debo atender esta mañana?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "gracias por todo, hasta luego",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "perfecto, ya no necesito más, adiós",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "chau chau, gracias",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "listo, muchas gracias por la ayuda",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "prefiero que me atienda una persona",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿me das el número de la clínica para llamar?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero hablar con alguien de admisión",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuánto me cobrarían por la consulta?",
+      "intencion": "derivar_recepcion"
+    }
+  ],
+  "fuera_de_dominio": [
+    "¿cuál es la capital de Francia?",
+    "cuéntame un chiste",
+    "¿quién ganó el partido de ayer?",
+    "recomiéndame una película",
+    "¿cómo se prepara un ceviche?",
+    "asdfgh qwerty",
+    "¿qué clima hará mañana?",
+    "me gusta el color azul",
+    "¿cuánto es 2 más 2?",
+    "quiero comprar un celular",
+    "¿dónde puedo estudiar inglés?",
+    "toca una canción"
+  ],
+  "descripcion_control": "Frases de control escritas después de la última iteración (tarea 13). No se usaron para ningún ajuste del corpus ni del modelo: miden la generalización sin sesgo.",
+  "control": [
+    {
+      "texto": "hola, buenos días, ¿cómo estás?",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "hey, qué tal",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "saludos, asistente virtual",
+      "intencion": "saludo"
+    },
+    {
+      "texto": "¿me podrían reservar una consulta con oftalmología?",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "necesito una cita porque tengo mucha tos",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "quiero un turno para mi mamá con el cardiólogo",
+      "intencion": "agendar_cita"
+    },
+    {
+      "texto": "ya no necesitaré la consulta del jueves, anúlenla",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "por favor den de baja mi reserva",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "no voy a ir, quiero anular mi turno",
+      "intencion": "cancelar_cita"
+    },
+    {
+      "texto": "¿puedo pasar mi consulta para la otra semana?",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "quiero cambiar el día de mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "necesito mover mi cita a una hora más temprano",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "¿qué tipo de especialistas atienden ahí?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿tienen médicos para niños?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "quiero conocer los servicios médicos disponibles",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué citas tengo agendadas para hoy como médico?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "revisa mi lista de pacientes del jueves",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "¿cuántas citas tengo esta semana?",
+      "intencion": "consultar_agenda_medico"
+    },
+    {
+      "texto": "bueno, muchas gracias, nos vemos",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "eso es todo, chau",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "gracias, me fue de mucha ayuda",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "¿me pasan con una persona de atención al paciente?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es el número de contacto de admisión?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿la consulta la cubre mi seguro?",
+      "intencion": "derivar_recepcion"
+    }
+  ]
+}

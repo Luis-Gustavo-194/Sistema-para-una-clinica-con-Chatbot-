@@ -2,12 +2,14 @@
 
 namespace Tests\Concerns;
 
+use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 
 // Datos y ayudantes para las pruebas del chatbot. "Hoy" es el lunes 16/11/2026 a las 8:00.
-// El motor NLP de Python se simula: responde $intencion con $confianza y $candidatas.
+// El motor NLP de Python se simula: /nlp/parse responde $intencion con $confianza, $candidatas y
+// $entidades; /nlp/entidades responde $entidadesFlujo. Sin entidades, Laravel usa su extractor de respaldo.
 trait ConversaConChatbot
 {
     use EsquemaClinica;
@@ -17,6 +19,10 @@ trait ConversaConChatbot
     protected ?float $confianza = 1.0;
 
     protected array $candidatas = [];
+
+    protected ?array $entidades = null;
+
+    protected ?array $entidadesFlujo = null;
 
     protected int $estadoNlp = 200;
 
@@ -51,11 +57,14 @@ trait ConversaConChatbot
             }
         }
 
-        Http::fake(['127.0.0.1:8001/*' => fn () => Http::response(array_filter([
-            'intencion' => $this->intencion,
-            'confianza' => $this->confianza,
-            'candidatas' => $this->candidatas ?: null,
-        ], fn ($v) => $v !== null), $this->estadoNlp)]);
+        Http::fake(['127.0.0.1:8001/*' => fn (Request $request) => str_ends_with($request->url(), '/nlp/entidades')
+            ? Http::response(array_filter(['entidades' => $this->entidadesFlujo]), $this->estadoNlp)
+            : Http::response(array_filter([
+                'intencion' => $this->intencion,
+                'confianza' => $this->confianza,
+                'candidatas' => $this->candidatas ?: null,
+                'entidades' => $this->entidades,
+            ], fn ($v) => $v !== null), $this->estadoNlp)]);
     }
 
     // Envía un mensaje como un navegador con su propia cookie de sesión y devuelve el JSON completo

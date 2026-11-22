@@ -1,0 +1,701 @@
+{
+  "fecha": "2026-11-22T07:56:18",
+  "nota": "Evaluación final del modelo de la iteración 3 con 24 frases de control (sin reentrenar)",
+  "intenciones": [
+    "saludo",
+    "agendar_cita",
+    "cancelar_cita",
+    "reprogramar_cita",
+    "consultar_especialidades",
+    "consultar_agenda_medico",
+    "despedida",
+    "derivar_recepcion"
+  ],
+  "frases": {
+    "corpus": 384,
+    "entrenamiento_80": 313,
+    "prueba_20": 71,
+    "nuevas": 32,
+    "control": 24,
+    "fuera_de_dominio": 12
+  },
+  "beto": {
+    "prueba": {
+      "accuracy": 0.9859,
+      "macro": {
+        "precision": 0.9821,
+        "recall": 0.9917,
+        "f1-score": 0.9861
+      },
+      "ponderado": {
+        "precision": 0.9879,
+        "recall": 0.9859,
+        "f1-score": 0.9862
+      },
+      "por_intencion": {
+        "saludo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 5
+        },
+        "agendar_cita": {
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1": 0.9655,
+          "soporte": 15
+        },
+        "cancelar_cita": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 12
+        },
+        "reprogramar_cita": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 10
+        },
+        "consultar_especialidades": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 8
+        },
+        "consultar_agenda_medico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 9
+        },
+        "despedida": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 6
+        },
+        "derivar_recepcion": {
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231,
+          "soporte": 6
+        }
+      },
+      "matriz_confusion": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "errores_prueba": [
+      {
+        "texto": "¿puedo programar un chequeo?",
+        "real": "agendar_cita",
+        "predicha": "derivar_recepcion",
+        "confianza": 0.9322
+      }
+    ],
+    "nuevas": {
+      "accuracy": 1.0,
+      "errores": []
+    },
+    "control": {
+      "accuracy": 0.9583,
+      "errores": [
+        {
+          "texto": "¿me podrían reservar una consulta con oftalmología?",
+          "real": "agendar_cita",
+          "predicha": "consultar_especialidades",
+          "confianza": 0.4305
+        }
+      ]
+    },
+    "confianza_fuera_de_dominio": [
+      {
+        "texto": "¿cuál es la capital de Francia?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.9186
+      },
+      {
+        "texto": "cuéntame un chiste",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.716
+      },
+      {
+        "texto": "¿quién ganó el partido de ayer?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.6716
+      },
+      {
+        "texto": "recomiéndame una película",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.8424
+      },
+      {
+        "texto": "¿cómo se prepara un ceviche?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.9489
+      },
+      {
+        "texto": "asdfgh qwerty",
+        "intencion": "saludo",
+        "confianza": 0.658
+      },
+      {
+        "texto": "¿qué clima hará mañana?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.6746
+      },
+      {
+        "texto": "me gusta el color azul",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.4495
+      },
+      {
+        "texto": "¿cuánto es 2 más 2?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.9391
+      },
+      {
+        "texto": "quiero comprar un celular",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.9637
+      },
+      {
+        "texto": "¿dónde puedo estudiar inglés?",
+        "intencion": "derivar_recepcion",
+        "confianza": 0.7249
+      },
+      {
+        "texto": "toca una canción",
+        "intencion": "agendar_cita",
+        "confianza": 0.5942
+      }
+    ],
+    "umbral": [
+      {
+        "umbral": 0.3,
+        "cobertura": 1.0,
+        "precision_aceptadas": 0.9903,
+        "fuera_de_dominio_rechazadas": 0.0
+      },
+      {
+        "umbral": 0.35,
+        "cobertura": 1.0,
+        "precision_aceptadas": 0.9903,
+        "fuera_de_dominio_rechazadas": 0.0
+      },
+      {
+        "umbral": 0.4,
+        "cobertura": 1.0,
+        "precision_aceptadas": 0.9903,
+        "fuera_de_dominio_rechazadas": 0.0
+      },
+      {
+        "umbral": 0.45,
+        "cobertura": 1.0,
+        "precision_aceptadas": 0.9903,
+        "fuera_de_dominio_rechazadas": 0.0833
+      },
+      {
+        "umbral": 0.5,
+        "cobertura": 0.9903,
+        "precision_aceptadas": 0.9902,
+        "fuera_de_dominio_rechazadas": 0.0833
+      },
+      {
+        "umbral": 0.55,
+        "cobertura": 0.9806,
+        "precision_aceptadas": 0.9901,
+        "fuera_de_dominio_rechazadas": 0.0833
+      },
+      {
+        "umbral": 0.6,
+        "cobertura": 0.9806,
+        "precision_aceptadas": 0.9901,
+        "fuera_de_dominio_rechazadas": 0.1667
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.9806,
+        "precision_aceptadas": 0.9901,
+        "fuera_de_dominio_rechazadas": 0.1667
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.9709,
+        "precision_aceptadas": 0.99,
+        "fuera_de_dominio_rechazadas": 0.4167
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.9515,
+        "precision_aceptadas": 0.9898,
+        "fuera_de_dominio_rechazadas": 0.5833
+      },
+      {
+        "umbral": 0.8,
+        "cobertura": 0.9417,
+        "precision_aceptadas": 0.9897,
+        "fuera_de_dominio_rechazadas": 0.5833
+      },
+      {
+        "umbral": 0.85,
+        "cobertura": 0.932,
+        "precision_aceptadas": 0.9896,
+        "fuera_de_dominio_rechazadas": 0.6667
+      },
+      {
+        "umbral": 0.9,
+        "cobertura": 0.932,
+        "precision_aceptadas": 0.9896,
+        "fuera_de_dominio_rechazadas": 0.6667
+      },
+      {
+        "umbral": 0.95,
+        "cobertura": 0.835,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.9167
+      }
+    ],
+    "franja_aclaracion": [
+      {
+        "umbral_aclaracion": 0.2,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.25,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.3,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.35,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.4,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.45,
+        "frases_en_franja": 2,
+        "correcta_entre_2_opciones": 1.0
+      },
+      {
+        "umbral_aclaracion": 0.5,
+        "frases_en_franja": 1,
+        "correcta_entre_2_opciones": 1.0
+      }
+    ],
+    "latencia": {
+      "frases": 71,
+      "p50_ms": 20.3,
+      "p95_ms": 33.1,
+      "max_ms": 47.8,
+      "hilos_cpu": 10
+    }
+  },
+  "linearsvc": {
+    "prueba": {
+      "accuracy": 0.7465,
+      "macro": {
+        "precision": 0.8196,
+        "recall": 0.7542,
+        "f1-score": 0.7525
+      },
+      "ponderado": {
+        "precision": 0.8027,
+        "recall": 0.7465,
+        "f1-score": 0.7448
+      },
+      "por_intencion": {
+        "saludo": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "soporte": 5
+        },
+        "agendar_cita": {
+          "precision": 0.6111,
+          "recall": 0.7333,
+          "f1": 0.6667,
+          "soporte": 15
+        },
+        "cancelar_cita": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8182,
+          "soporte": 12
+        },
+        "reprogramar_cita": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "soporte": 10
+        },
+        "consultar_especialidades": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "soporte": 8
+        },
+        "consultar_agenda_medico": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "soporte": 9
+        },
+        "despedida": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "soporte": 6
+        },
+        "derivar_recepcion": {
+          "precision": 0.5455,
+          "recall": 1.0,
+          "f1": 0.7059,
+          "soporte": 6
+        }
+      },
+      "matriz_confusion": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          11,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          9,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "errores_prueba": [
+      {
+        "texto": "saludos",
+        "real": "saludo",
+        "predicha": "derivar_recepcion"
+      },
+      {
+        "texto": "requiero una cita urgente",
+        "real": "agendar_cita",
+        "predicha": "cancelar_cita"
+      },
+      {
+        "texto": "necesito ir al dentista",
+        "real": "agendar_cita",
+        "predicha": "consultar_especialidades"
+      },
+      {
+        "texto": "cita con el médico general",
+        "real": "agendar_cita",
+        "predicha": "consultar_especialidades"
+      },
+      {
+        "texto": "turno con el odontólogo",
+        "real": "agendar_cita",
+        "predicha": "consultar_agenda_medico"
+      },
+      {
+        "texto": "deseo abortar el agendamiento",
+        "real": "cancelar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "ya no quiero la cita",
+        "real": "cancelar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "no iré a la consulta",
+        "real": "cancelar_cita",
+        "predicha": "consultar_agenda_medico"
+      },
+      {
+        "texto": "quiero que mi cita sea otro día",
+        "real": "reprogramar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "necesito un nuevo horario para mi cita",
+        "real": "reprogramar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "necesito otro horario para mi cita",
+        "real": "reprogramar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "trasladar mi turno a otro día",
+        "real": "reprogramar_cita",
+        "predicha": "consultar_agenda_medico"
+      },
+      {
+        "texto": "pasar mi cita de dermatología al 30 de noviembre",
+        "real": "reprogramar_cita",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "¿tienen neurólogo?",
+        "real": "consultar_especialidades",
+        "predicha": "derivar_recepcion"
+      },
+      {
+        "texto": "¿qué médicos tienen?",
+        "real": "consultar_especialidades",
+        "predicha": "agendar_cita"
+      },
+      {
+        "texto": "eso es todo por hoy",
+        "real": "despedida",
+        "predicha": "derivar_recepcion"
+      },
+      {
+        "texto": "me despido",
+        "real": "despedida",
+        "predicha": "derivar_recepcion"
+      },
+      {
+        "texto": "muy amable, hasta luego",
+        "real": "despedida",
+        "predicha": "derivar_recepcion"
+      }
+    ],
+    "nuevas": {
+      "accuracy": 0.875,
+      "errores": [
+        {
+          "texto": "buenas, ¿qué tal todo?",
+          "real": "saludo",
+          "predicha": "derivar_recepcion"
+        },
+        {
+          "texto": "ya no iré con el Dr. Perez, cancélenla",
+          "real": "cancelar_cita",
+          "predicha": "agendar_cita"
+        },
+        {
+          "texto": "¿hay algún oculista?",
+          "real": "consultar_especialidades",
+          "predicha": "derivar_recepcion"
+        },
+        {
+          "texto": "¿cuánto me cobrarían por la consulta?",
+          "real": "derivar_recepcion",
+          "predicha": "consultar_agenda_medico"
+        }
+      ]
+    },
+    "control": {
+      "accuracy": 0.8333,
+      "errores": [
+        {
+          "texto": "ya no necesitaré la consulta del jueves, anúlenla",
+          "real": "cancelar_cita",
+          "predicha": "agendar_cita"
+        },
+        {
+          "texto": "¿tienen médicos para niños?",
+          "real": "consultar_especialidades",
+          "predicha": "agendar_cita"
+        },
+        {
+          "texto": "¿qué citas tengo agendadas para hoy como médico?",
+          "real": "consultar_agenda_medico",
+          "predicha": "agendar_cita"
+        },
+        {
+          "texto": "¿me pasan con una persona de atención al paciente?",
+          "real": "derivar_recepcion",
+          "predicha": "consultar_agenda_medico"
+        }
+      ]
+    }
+  },
+  "entidades_frases_nuevas": {
+    "frases": 14,
+    "entidades_esperadas": 18,
+    "exactitud": 1.0,
+    "por_tipo": {
+      "dni": {
+        "aciertos": 1,
+        "total": 1
+      },
+      "especialidad": {
+        "aciertos": 6,
+        "total": 6
+      },
+      "fecha": {
+        "aciertos": 7,
+        "total": 7
+      },
+      "hora": {
+        "aciertos": 2,
+        "total": 2
+      },
+      "medico": {
+        "aciertos": 2,
+        "total": 2
+      }
+    },
+    "fallos": []
+  }
+}

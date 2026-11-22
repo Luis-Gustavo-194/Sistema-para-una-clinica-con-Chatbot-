@@ -1,0 +1,7 @@
+# Entrenamiento, evaluación y pruebas (no hacen falta en producción)
+-r requirements.txt
+scikit-learn==1.9.1
+# Modelo de español de spaCy: solo para el preprocesamiento del modelo de comparación (LinearSVC)
+es_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
+pytest==9.2.0
+httpx==0.28.1

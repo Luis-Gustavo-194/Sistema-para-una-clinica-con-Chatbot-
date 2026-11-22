@@ -7,22 +7,24 @@ use App\Chatbot\Ejecutores\AgendarCita;
 use App\Chatbot\Ejecutores\CancelarCita;
 use App\Chatbot\Ejecutores\ConsultarAgendaMedico;
 use App\Chatbot\Ejecutores\ConsultarEspecialidades;
+use App\Chatbot\Ejecutores\DerivarRecepcion;
+use App\Chatbot\Ejecutores\Despedida;
 use App\Chatbot\Ejecutores\Ejecutor;
 use App\Chatbot\Ejecutores\ReprogramarCita;
 use App\Chatbot\Ejecutores\Saludo;
 use App\Chatbot\Entidades;
-use App\Chatbot\ExtractorEntidades;
 use App\Chatbot\Interpretacion;
 use App\Chatbot\MotorNlpNoDisponible;
 use App\Chatbot\NormalizadorTexto;
 use App\Chatbot\Respuesta;
+use App\Chatbot\ServicioEntidades;
 use App\Chatbot\ServicioIntenciones;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Http\Request;
 
 // POST /chatbot/enviar: recibe un mensaje y devuelve {respuesta, opciones?, enlace?, en_proceso}.
 // Si hay un flujo en curso, el mensaje responde a su pregunta pendiente; si no, el motor NLP
-// decide la intención y el ejecutor correspondiente la atiende.
+// (BETO) decide la intención y el ejecutor correspondiente la atiende con las entidades del mensaje.
 class ChatbotController extends Controller
 {
     const EJECUTORES = [
@@ -32,6 +34,8 @@ class ChatbotController extends Controller
         'reprogramar_cita' => ReprogramarCita::class,
         'consultar_especialidades' => ConsultarEspecialidades::class,
         'consultar_agenda_medico' => ConsultarAgendaMedico::class,
+        'despedida' => Despedida::class,
+        'derivar_recepcion' => DerivarRecepcion::class,
     ];
 
     // Dentro de un flujo (texto normalizado)
@@ -48,7 +52,7 @@ class ChatbotController extends Controller
     public function __construct(
         private Container $contenedor,
         private ServicioIntenciones $intenciones,
-        private ExtractorEntidades $extractor,
+        private ServicioEntidades $entidades,
     ) {}
 
     public function procesarMensaje(Request $request)
@@ -81,7 +85,7 @@ class ChatbotController extends Controller
         }
 
         return match ($interpretacion->decision) {
-            Interpretacion::ACEPTADA => $this->ejecutor($interpretacion->intencion)->iniciar($conversacion, $this->extractor->extraer($mensaje)),
+            Interpretacion::ACEPTADA => $this->ejecutor($interpretacion->intencion)->iniciar($conversacion, $this->entidades->desdeInterpretacion($interpretacion, $mensaje)),
             Interpretacion::ACLARAR => $this->aclarar($conversacion, $interpretacion),
             default => $this->menu($conversacion, 'No logré entender tu solicitud. ¿Podrías escribirlo de otra forma? También puedes elegir una opción:'),
         };
@@ -107,7 +111,7 @@ class ChatbotController extends Controller
             return $ejecutor->corregir($conversacion, self::CAMPOS[$m[1]]);
         }
 
-        return $ejecutor->continuar($conversacion, $mensaje, $this->extractor->extraer($mensaje));
+        return $ejecutor->continuar($conversacion, $mensaje, $this->entidades->extraer($mensaje));
     }
 
     // Confianza intermedia: "¿Quisiste decir…?" con las intenciones más probables como botones

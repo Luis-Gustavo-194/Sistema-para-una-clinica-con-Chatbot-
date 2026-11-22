@@ -7,16 +7,16 @@ El proyecto tiene dos partes que se ejecutan a la vez:
 | Carpeta | Qué es | Tecnología | Puerto |
 |---|---|---|---|
 | [`sistema_citas/`](sistema_citas) | Aplicación web (pantallas, lógica de citas, base de datos) | Laravel 13 (PHP 8.3), Tailwind CSS, Alpine.js, MySQL | `8000` |
-| [`Clinica/`](Clinica) | Motor de lenguaje natural (NLP) del chatbot | Python, FastAPI, spaCy, scikit-learn | `8001` |
+| [`Clinica/`](Clinica) | Motor de lenguaje natural (NLP) del chatbot | Python, FastAPI, BETO (PyTorch + Transformers), spaCy | `8001` |
 
 ```
 Navegador ──► Laravel (localhost:8000) ──► MySQL (sistema_citas_medicas)
-                    │
-                    └──► API del chatbot (127.0.0.1:8001/predecir)
-                         devuelve la intención del mensaje
+                    │                          ▲
+                    └──► API del chatbot (127.0.0.1:8001/nlp/parse)
+                         intención (BETO) + entidades (spaCy EntityRuler con el catálogo de la BD)
 ```
 
-Laravel recibe cada mensaje del chat y se lo envía a la API de Python, que responde con la **intención** detectada (por ejemplo `agendar_cita`). Con esa intención, Laravel guía la conversación (pide el DNI, la especialidad, el médico, el horario…) y guarda la cita en la base de datos.
+Laravel recibe cada mensaje del chat y se lo envía a la API de Python. La API responde con la **intención** detectada por un modelo **BETO afinado** (por ejemplo `agendar_cita`, con su probabilidad) y con las **entidades** del mensaje (especialidad, médico, fecha, hora y DNI). Con eso, Laravel guía la conversación (especialidad → médico → horario → DNI → resumen) y guarda la cita en la base de datos. Si la API de Python no responde, el chat sigue funcionando con un menú de opciones y un extractor de entidades de respaldo en Laravel.
 
 ---
 
@@ -112,12 +112,15 @@ cd Clinica
 python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS / Linux
-pip install -r requirements.txt
-python -m spacy download es_core_news_sm
+pip install -r requirements-dev.txt   # producción: requirements.txt
+copy .env.example .env               # macOS / Linux: cp .env.example .env
+python entrenamiento_beto.py         # la primera vez: afina BETO (~2 min en CPU) y crea modelo_beto/
 uvicorn api_chatbot:app --port 8001
 ```
 
-Ejecuta `uvicorn` **desde la carpeta `Clinica/`**, porque la API carga `modelo_chatbot.pkl` y `vectorizador.pkl` desde el directorio actual. Cuando veas `¡Modelos cargados correctamente!`, la API está lista. Puedes probarla sola en **http://127.0.0.1:8001/docs** (endpoint `POST /predecir` con `{"texto": "quiero sacar una cita"}`).
+En `Clinica/.env` pon los datos de tu MySQL (`DB_*`, los mismos de Laravel): la API lee de ahí las especialidades y los médicos activos para reconocerlos en los mensajes. El modelo afinado (`modelo_beto/`, ~420 MB) no se guarda en Git: entrénalo con `python entrenamiento_beto.py` o descárgalo de Hugging Face poniendo `BETO_MODELO=<usuario>/<repositorio>` y `HF_TOKEN` en `.env`.
+
+Cuando veas `¡Modelo cargado!`, la API está lista. Puedes probarla sola en **http://127.0.0.1:8001/docs** (endpoint `POST /nlp/parse` con `{"texto": "quiero una cita de cardiología mañana a las 10"}`) y comprobarla desde Laravel con `php artisan chatbot:salud`.
 
 Con las dos terminales abiertas (Laravel en 8000 y el chatbot en 8001) el sistema está completo.
 
@@ -197,24 +200,31 @@ El asistente aparece como un botón flotante en la página de inicio y en los pa
 | Escribes… | Intención detectada | Qué hace el bot |
 |---|---|---|
 | "hola", "buenas tardes" | `saludo` | Se presenta y dice qué puede hacer |
-| "quiero sacar una cita médica", "necesito cita" | `agendar_cita` | Pide tu DNI (si no iniciaste sesión), la especialidad, el médico y el horario, y registra la cita |
+| "quiero sacar una cita médica", "necesito cita" | `agendar_cita` | Pide la especialidad, el médico, el horario y tu DNI (si no iniciaste sesión), muestra un resumen y registra la cita |
 | "quiero cancelar mi turno" | `cancelar_cita` | Muestra tus citas vigentes y cancela la que elijas |
 | "necesito cambiar la fecha de mi cita" | `reprogramar_cita` | Muestra tus citas vigentes y te ofrece nuevos horarios |
 | "qué especialidades tienen" | `consultar_especialidades` | Lista las especialidades activas |
 | "muéstrame mi agenda" (como médico) | `consultar_agenda_medico` | Muestra las próximas citas del médico con sesión iniciada |
+| "quiero hablar con una persona", "¿cuánto cuesta la consulta?" | `derivar_recepcion` | Da los teléfonos, el horario y la dirección de recepción |
+| "gracias, hasta luego" | `despedida` | Se despide |
 
-Si iniciaste sesión como paciente, el bot no te pide el DNI. En cualquier momento puedes escribir **cancelar** o **salir** para detener el proceso en curso.
+Si escribes todo de una vez ("cita de cardiología con la Dra. Torres mañana a las 10, mi DNI es 70000001"), el bot se salta las preguntas ya respondidas. Si iniciaste sesión como paciente, no te pide el DNI. En cualquier momento puedes escribir **atrás**, **cambiar médico/horario/especialidad** o **cancelar**.
 
-### Reentrenar el modelo
+Si el modelo no está seguro (probabilidad menor a `CHATBOT_UMBRAL_CONFIANZA`, 60 %), pregunta "¿Quisiste decir…?" con las intenciones más probables; por debajo de `CHATBOT_UMBRAL_ACLARACION` (40 %) ofrece el menú.
 
-Las frases de ejemplo de cada intención están en [`Clinica/dataset.json`](Clinica/dataset.json). Para añadir frases o intenciones nuevas:
+### Reentrenar y evaluar el modelo
+
+Las frases de cada intención, con sus entidades marcadas, están en [`Clinica/dataset.json`](Clinica/dataset.json). Para añadir frases o intenciones:
 
 1. Edita `dataset.json`.
-2. Desde `Clinica/` (con el entorno virtual activo) ejecuta `python entrenamiento.py`, que regenera `modelo_chatbot.pkl` y `vectorizador.pkl`.
-3. Reinicia `uvicorn`.
-4. Puedes probar el modelo en consola con `python prueba_bot.py`.
+2. Desde `Clinica/` ejecuta `python entrenamiento_beto.py`. Afina BETO (`dccuchile/bert-base-spanish-wwm-cased`) con el 80 % de las frases y deja el 20 % para la prueba (siempre las mismas, guardadas en `resultados/division.json`; usa `--nueva-division` para sortear otras).
+3. Ejecuta `python evaluacion.py --nota "qué cambiaste"`. Compara BETO con el modelo anterior (TF-IDF + LinearSVC) y deja en `resultados/` las métricas (accuracy, precisión, recall, F1, matriz de confusión), las frases nuevas y de control, el análisis del umbral y la latencia.
+4. Ejecuta las pruebas: `python -m pytest tests` (incluye la prueba de respuesta en menos de 3 s).
+5. Reinicia `uvicorn`. Puedes probar el modelo en consola con `python prueba_bot.py`.
 
-Si agregas una intención nueva, también hay que manejarla en `sistema_citas/app/Http/Controllers/ChatbotController.php`.
+Si agregas una intención nueva, también hay que registrarla en `sistema_citas/config/chatbot.php` y en `EJECUTORES` de `sistema_citas/app/Http/Controllers/ChatbotController.php`.
+
+**Publicar el modelo (Railway):** los pesos se publican en un repositorio privado de Hugging Face. Con un token de escritura: `set HF_TOKEN=hf_xxx` y luego `python subir_modelo.py <usuario>/<repositorio>`. En el servicio de Railway del chatbot define `BETO_MODELO=<usuario>/<repositorio>`, `HF_TOKEN` (de lectura), las variables `DB_*` de la base y `PORT=8001`; usa el comando de inicio `uvicorn api_chatbot:app --host "" --port $PORT` (escucha en IPv4 e IPv6) y el healthcheck `/salud`. El servicio usa unos 840 MB de RAM (plan Hobby) y `torch` para CPU (ya configurado en `requirements.txt`). En el servicio de Laravel, `CHATBOT_UMBRAL_CONFIANZA` y `CHATBOT_UMBRAL_ACLARACION` ahora son probabilidades (0.60 y 0.40): si tenían los valores del modelo anterior (0.0 y -0.5), cámbialos o bórralos. Si tienes GPU NVIDIA y quieres entrenar con ella, instala la versión de `torch` con CUDA desde https://pytorch.org.
 
 ---
 
@@ -222,10 +232,12 @@ Si agregas una intención nueva, también hay que manejarla en `sistema_citas/ap
 
 | Problema | Solución |
 |---|---|
-| El chat responde *"El motor NLP de Python está apagado."* | La API no está corriendo en el puerto 8001. Levántala con `uvicorn api_chatbot:app --port 8001` desde `Clinica/`. |
+| El chat responde *"El motor NLP de Python no responde."* | La API no está corriendo en el puerto 8001. Levántala con `uvicorn api_chatbot:app --port 8001` desde `Clinica/`. |
+| `/salud` responde `sin_modelo` (503) | Falta `modelo_beto/`: ejecuta `python entrenamiento_beto.py`, o revisa `BETO_MODELO` y `HF_TOKEN` en `Clinica/.env`. |
+| El bot no reconoce especialidades ni médicos | La API no pudo leer MySQL: revisa `DB_*` en `Clinica/.env` (el error aparece en `/salud`, en `catalogo.error`). |
 | `Unknown collation: 'utf8mb4_0900_ai_ci'` al importar | Estás usando MariaDB (XAMPP). Reemplaza la collation por `utf8mb4_unicode_ci` como se indica en el paso 2. |
 | `Vite manifest not found` | Falta compilar el front: ejecuta `npm run build` en `sistema_citas/`. |
 | `SQLSTATE[HY000] [1045] Access denied` | Revisa `DB_USERNAME` y `DB_PASSWORD` en `sistema_citas/.env`. |
 | `No application encryption key has been specified` | Ejecuta `php artisan key:generate`. |
-| `Can't find model 'es_core_news_sm'` | Ejecuta `python -m spacy download es_core_news_sm` con el entorno virtual activo. |
-| Error o advertencia al cargar los `.pkl` | Instala la versión exacta de scikit-learn de `requirements.txt` o reentrena el modelo con `python entrenamiento.py`. |
+| `Can't find model 'es_core_news_sm'` | Solo lo usa `evaluacion.py`: instala `requirements-dev.txt` con el entorno virtual activo. |
+| En Railway el chatbot se reinicia solo (*Out of memory*) | BETO ocupa unos 840 MB de RAM: el plan Free (0,5 GB) no alcanza y el trial (1 GB) queda justo; usa el plan Hobby y un solo proceso de `uvicorn` (sin `--workers`). |

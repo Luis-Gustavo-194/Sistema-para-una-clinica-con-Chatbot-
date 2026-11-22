@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Http;
 use Tests\Concerns\ConversaConChatbot;
 use Tests\TestCase;
 
-// Servicio de intenciones: con confianza alta ejecuta, con confianza intermedia pregunta
-// "¿Quisiste decir…?" y con confianza baja ofrece el menú. Los umbrales están en config/chatbot.php.
+// Servicio de intenciones (BETO): con probabilidad alta ejecuta, con probabilidad intermedia pregunta
+// "¿Quisiste decir…?" y con probabilidad baja ofrece el menú. Los umbrales están en config/chatbot.php.
 class IntencionesTest extends TestCase
 {
     use ConversaConChatbot;
@@ -25,18 +25,18 @@ class IntencionesTest extends TestCase
 
         $r = $this->chat('quiero sacar una cita');
 
-        $this->assertStringContainsString('escribe tu número de DNI', $r['respuesta']);
+        $this->assertStringContainsString('¿Para qué especialidad deseas agendar tu cita?', $r['respuesta']);
         $this->assertTrue($r['en_proceso']);
     }
 
     public function test_con_confianza_intermedia_pregunta_y_el_boton_no_vuelve_a_consultar_a_python(): void
     {
         $this->intencion = 'cancelar_cita';
-        $this->confianza = -0.2;
+        $this->confianza = 0.5;
         $this->candidatas = [
-            ['intencion' => 'cancelar_cita', 'puntaje' => -0.2],
-            ['intencion' => 'reprogramar_cita', 'puntaje' => -0.4],
-            ['intencion' => 'agendar_cita', 'puntaje' => -0.9],
+            ['intencion' => 'cancelar_cita', 'confianza' => 0.5],
+            ['intencion' => 'reprogramar_cita', 'confianza' => 0.4],
+            ['intencion' => 'agendar_cita', 'confianza' => 0.05],
         ];
 
         $r = $this->chat('mi cita del viernes');
@@ -54,7 +54,7 @@ class IntencionesTest extends TestCase
 
     public function test_con_confianza_baja_no_entiende_y_ofrece_el_menu(): void
     {
-        $this->confianza = -0.9;
+        $this->confianza = 0.2;
 
         $r = $this->chat('precio del dólar');
 
@@ -64,8 +64,8 @@ class IntencionesTest extends TestCase
 
     public function test_los_umbrales_se_configuran(): void
     {
-        config(['chatbot.umbral_confianza' => 0.5]);
-        $this->confianza = 0.3;
+        config(['chatbot.umbral_confianza' => 0.9]);
+        $this->confianza = 0.7;
 
         $r = $this->chat('quiero sacar una cita');
 
@@ -78,12 +78,12 @@ class IntencionesTest extends TestCase
         Http::fake(['127.0.0.1:8001/*' => fn () => throw new ConnectionException('apagado')]);
 
         $r = $this->chat('hola');
-        $this->assertStringContainsString('apagado', $r['respuesta']);
+        $this->assertStringContainsString('no responde', $r['respuesta']);
         $this->assertSame(config('chatbot.menu'), $this->valores($r));
 
         // El botón del menú abre el flujo sin necesitar a Python
         $r = $this->chat('agendar_cita');
-        $this->assertStringContainsString('escribe tu número de DNI', $r['respuesta']);
+        $this->assertStringContainsString('¿Para qué especialidad deseas agendar tu cita?', $r['respuesta']);
     }
 
     public function test_si_python_responde_con_error_se_avisa(): void
@@ -98,10 +98,13 @@ class IntencionesTest extends TestCase
     public function test_la_url_del_motor_nlp_se_configura(): void
     {
         config(['chatbot.nlp_url' => 'http://chatbot.railway.internal:8001/']);
-        Http::fake(['chatbot.railway.internal:8001/predecir' => Http::response(['intencion' => 'saludo', 'confianza' => 1.0])]);
+        Http::fake(['chatbot.railway.internal:8001/nlp/parse' => Http::response(['intencion' => 'saludo', 'confianza' => 1.0])]);
 
         $r = $this->chat('hola');
 
         $this->assertStringContainsString('asistente virtual', $r['respuesta']);
+        // Se envía la fecha de hoy de la clínica para resolver "mañana", "el viernes"...
+        Http::assertSent(fn ($request) => $request->url() === 'http://chatbot.railway.internal:8001/nlp/parse'
+            && $request['texto'] === 'hola' && $request['hoy'] === '2026-11-16');
     }
 }

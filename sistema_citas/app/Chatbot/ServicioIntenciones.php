@@ -2,40 +2,34 @@
 
 namespace App\Chatbot;
 
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Http;
-
-// Pregunta al motor NLP de Python (FastAPI) qué quiere el paciente y decide según la confianza:
+// Pregunta al motor NLP (BETO afinado) qué quiere el paciente y decide según la probabilidad:
 // alta → se acepta; intermedia → se le pregunta "¿Quisiste decir…?"; baja → no se entendió.
-// Los umbrales están en config/chatbot.php.
+// Los umbrales están en config/chatbot.php. La misma respuesta trae las entidades del mensaje.
 class ServicioIntenciones
 {
+    public function __construct(private ClienteNlp $cliente) {}
+
+    /**
+     * @throws MotorNlpNoDisponible
+     */
     public function interpretar(string $mensaje): Interpretacion
     {
-        try {
-            $respuesta = Http::timeout(config('chatbot.timeout'))
-                ->post(rtrim(config('chatbot.nlp_url'), '/').'/predecir', ['texto' => $mensaje]);
-        } catch (ConnectionException) {
-            throw new MotorNlpNoDisponible('El motor NLP de Python está apagado.');
-        }
+        $datos = $this->cliente->enviar('/nlp/parse', $mensaje);
 
-        if (! $respuesta->successful()) {
-            throw new MotorNlpNoDisponible('El motor NLP tuvo un problema. Intenta de nuevo en unos momentos.');
-        }
+        $intencion = (string) ($datos['intencion'] ?? 'desconocida');
+        $confianza = is_numeric($datos['confianza'] ?? null) ? (float) $datos['confianza'] : null;
 
-        $intencion = (string) $respuesta->json('intencion', 'desconocida');
-        $confianza = $respuesta->json('confianza');
-        $confianza = is_numeric($confianza) ? (float) $confianza : null;
-
-        // Candidatas conocidas, de mayor a menor puntaje (Python envía las 3 mejores)
+        // Candidatas conocidas, de mayor a menor probabilidad (Python envía las 3 mejores)
         $conocidas = config('chatbot.intenciones');
-        $candidatas = collect($respuesta->json('candidatas') ?? [['intencion' => $intencion]])
+        $candidatas = collect($datos['candidatas'] ?? [['intencion' => $intencion]])
             ->pluck('intencion')
             ->filter(fn ($i) => is_string($i) && array_key_exists($i, $conocidas))
             ->values()
             ->all();
 
-        return new Interpretacion($intencion, $confianza, $candidatas, $this->decidir($intencion, $confianza));
+        $entidades = is_array($datos['entidades'] ?? null) ? $datos['entidades'] : null;
+
+        return new Interpretacion($intencion, $confianza, $candidatas, $this->decidir($intencion, $confianza), $entidades);
     }
 
     private function decidir(string $intencion, ?float $confianza): string
@@ -44,7 +38,7 @@ class ServicioIntenciones
             return Interpretacion::DESCONOCIDA;
         }
 
-        // Sin puntaje (versión anterior del motor) se confía en la intención recibida
+        // Sin confianza (versión anterior del motor) se confía en la intención recibida
         if ($confianza === null || $confianza >= config('chatbot.umbral_confianza')) {
             return Interpretacion::ACEPTADA;
         }

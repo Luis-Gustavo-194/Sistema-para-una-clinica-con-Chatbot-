@@ -50,7 +50,7 @@ class PruebaEstres extends Command
         $nlpActivo = $this->nlpActivo();
         $porcentajeChat = $nlpActivo ? max(0, min(100, (int) $this->option('chat'))) : 0;
         if (! $nlpActivo) {
-            $this->warn('La API del chatbot (127.0.0.1:8001) no responde: solo se probará la web.');
+            $this->warn('La API del chatbot ('.config('chatbot.nlp_url').') no responde: solo se probará la web.');
         }
 
         $datos = $this->crearDatos($usuarios);
@@ -144,8 +144,8 @@ class PruebaEstres extends Command
             return;
         }
 
-        // Chatbot sin sesión iniciada: se identifica con el DNI
-        $mensajes = [1 => 'quiero sacar una cita médica', 2 => $p['dni'], 3 => $datos['especialidad_nombre'], 4 => (string) $datos['medico'], 5 => $sesion['opcion'] ?? '1', 6 => 'confirmar'];
+        // Chatbot sin sesión iniciada: elige especialidad, médico y horario, y se identifica con el DNI al final
+        $mensajes = [1 => 'quiero sacar una cita médica', 2 => $datos['especialidad_nombre'], 3 => (string) $datos['medico'], 4 => $sesion['opcion'] ?? '1', 5 => $p['dni'], 6 => 'confirmar'];
         if ($sesion['paso'] === 0) {
             $http->get('/');
         } else {
@@ -232,7 +232,7 @@ class PruebaEstres extends Command
 
         // El conflicto puede aparecer al elegir el horario (ya lo tomaron) o al confirmar (lo tomaron mientras tanto):
         // el chatbot ofrece alternativas, se elige una al azar y se vuelve a elegir y confirmar una sola vez
-        if (in_array($sesion['paso'], [5, 6], true)
+        if (in_array($sesion['paso'], [4, 6], true)
             && (str_contains($texto, 'ya no está disponible') || str_contains($texto, 'No se pudo guardar'))) {
             if ($sesion['reintento'] || ! $respuesta->json('opciones')) {
                 $sesion['resultado'] = 'conflicto';
@@ -242,9 +242,23 @@ class PruebaEstres extends Command
             $sesion['reintento'] = true;
             $alternativas = array_column($respuesta->json('opciones'), 'valor');
             $sesion['opcion'] = (string) $alternativas[array_rand($alternativas)];
-            $sesion['paso'] = 5;
+            $sesion['paso'] = 4;
 
             return $sesion;
+        }
+
+        // Elegido el horario se pide el DNI; tras un conflicto el paciente ya está identificado y va al resumen
+        if ($sesion['paso'] === 4) {
+            if (str_contains($texto, 'Revisa los datos')) {
+                $sesion['paso'] = 6;
+
+                return $sesion;
+            }
+            if (! str_contains($texto, 'DNI')) {
+                $sesion['resultado'] = 'error: no pidió el DNI';
+
+                return $sesion;
+            }
         }
 
         if ($sesion['paso'] === 5 && ! str_contains($texto, 'Revisa los datos')) {
@@ -261,7 +275,7 @@ class PruebaEstres extends Command
             return $sesion;
         }
 
-        if ($sesion['paso'] === 4) {
+        if ($sesion['paso'] === 3) {
             $opciones = array_column($respuesta->json('opciones') ?? [], 'valor');
             if (! $opciones) {
                 $sesion['resultado'] = 'sin turnos';
@@ -280,7 +294,7 @@ class PruebaEstres extends Command
     {
         $pasos = $sesion['canal'] === 'web'
             ? ['ver login', 'iniciar sesión', 'ver horarios', 'reservar']
-            : ['abrir portada', 'pedir cita', 'enviar DNI', 'elegir especialidad', 'elegir médico', 'elegir horario', 'confirmar'];
+            : ['abrir portada', 'pedir cita', 'elegir especialidad', 'elegir médico', 'elegir horario', 'enviar DNI', 'confirmar'];
 
         return $pasos[$sesion['paso']] ?? 'paso '.$sesion['paso'];
     }
@@ -370,7 +384,7 @@ class PruebaEstres extends Command
     private function nlpActivo(): bool
     {
         try {
-            return Http::timeout(3)->post('http://127.0.0.1:8001/predecir', ['texto' => 'hola'])->successful();
+            return Http::timeout(3)->get(rtrim(config('chatbot.nlp_url'), '/').'/salud')->successful();
         } catch (\Throwable) {
             return false;
         }

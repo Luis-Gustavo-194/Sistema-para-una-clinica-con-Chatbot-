@@ -10,14 +10,17 @@ use App\Chatbot\Respuesta;
 use App\Models\Cita;
 use App\Models\Especialidad;
 use App\Models\Medico;
+use App\Models\Paciente;
 use App\Services\CitaService;
 use App\Services\DisponibilidadService;
 use Illuminate\Support\Carbon;
 
 // Agenda (o reprograma, si hay cita_a_reprogramar) una cita llenando los datos que falten:
-// paciente → especialidad → médico → horario → resumen → confirmación.
-// Los datos que el paciente escriba en cualquier mensaje ("cardiología mañana a las 10")
-// se aprovechan para saltarse preguntas o para corregir lo ya elegido.
+// especialidad → médico → horario → DNI del paciente → resumen → confirmación (HU10, tarea 25).
+// El DNI se pide al final para que el paciente vea primero la disponibilidad; no se pide si
+// tiene sesión iniciada o si ya lo escribió. Los datos que el paciente escriba en cualquier
+// mensaje ("cardiología mañana a las 10") se aprovechan para saltarse preguntas o para corregir
+// lo ya elegido.
 class AgendarCita implements Ejecutor
 {
     use IdentificaPaciente;
@@ -41,13 +44,19 @@ class AgendarCita implements Ejecutor
             return $this->avanzar($conversacion, "¡Hola {$paciente->nombres}!");
         }
 
+        // Si el DNI vino en el mensaje se aprovecha; si no existe, se vuelve a pedir antes del resumen
         if ($entidades->dni) {
-            return $this->identificar($conversacion, $entidades->dni);
+            $paciente = $this->buscarPaciente($entidades->dni);
+            if ($paciente instanceof Paciente) {
+                $conversacion->guardar(['paciente_id' => $paciente->id]);
+
+                return $this->avanzar($conversacion, "¡Hola {$paciente->nombres}! Te encontré en el sistema.");
+            }
+
+            return $this->avanzar($conversacion, "No encontré un paciente con el DNI {$entidades->dni}; te lo pediré de nuevo antes de confirmar.");
         }
 
-        $conversacion->irA('dni');
-
-        return new Respuesta('Entiendo que deseas agendar una cita. Para buscar tu historial, por favor escribe tu número de DNI.');
+        return $this->avanzar($conversacion, 'Entiendo que deseas agendar una cita.');
     }
 
     public function continuar(Conversacion $conversacion, string $mensaje, Entidades $entidades): Respuesta
@@ -66,10 +75,10 @@ class AgendarCita implements Ejecutor
     public function corregir(Conversacion $conversacion, ?string $campo): Respuesta
     {
         $campo ??= match ($conversacion->paso()) {
-            'confirmando' => 'horario',
+            'confirmando' => $this->pacienteLogueado() || $conversacion->dato('cita_a_reprogramar') ? 'horario' : 'dni',
+            'dni' => 'horario',
             'horario' => 'medico',
             'medico' => 'especialidad',
-            'especialidad' => 'dni',
             default => null,
         };
 
@@ -82,9 +91,8 @@ class AgendarCita implements Ejecutor
                     return $this->avanzar($conversacion, 'Para reprogramar la cita de otra persona escribe "cancelar" y empieza de nuevo.');
                 }
                 $conversacion->olvidar('paciente_id');
-                $conversacion->irA('dni');
 
-                return new Respuesta('De acuerdo. Escribe el número de DNI del paciente (8 dígitos).');
+                return $this->avanzar($conversacion, 'De acuerdo.');
 
             case 'especialidad':
                 $conversacion->olvidar('especialidad_id', 'medico_id', 'turno', 'fecha', 'hora');
@@ -103,7 +111,7 @@ class AgendarCita implements Ejecutor
                 return $this->avanzar($conversacion, 'De acuerdo, elige otro horario. También puedes escribirme el día y la hora, por ejemplo: "el viernes a las 10".');
 
             default:
-                return new Respuesta('Estás en el primer paso. Escribe tu DNI de 8 dígitos, o "cancelar" para salir.');
+                return new Respuesta('Estás en el primer paso. Elige una especialidad, o escribe "cancelar" para salir.', $this->opcionesEspecialidades());
         }
     }
 
@@ -111,12 +119,6 @@ class AgendarCita implements Ejecutor
     public function avanzar(Conversacion $conversacion, string $introduccion = ''): Respuesta
     {
         $intro = $introduccion !== '' ? "{$introduccion} " : '';
-
-        if (! $conversacion->dato('paciente_id')) {
-            $conversacion->irA('dni');
-
-            return new Respuesta("{$intro}Para continuar, escribe tu número de DNI.");
-        }
 
         $especialidad = Especialidad::where('estado', 1)->find($conversacion->dato('especialidad_id'));
         $medico = $especialidad ? Medico::activos()->where('especialidad_id', $especialidad->id)->find($conversacion->dato('medico_id')) : null;
@@ -142,16 +144,32 @@ class AgendarCita implements Ejecutor
             return $this->preguntarEspecialidad($conversacion, "{$intro}El Dr. {$medico->apellidos} aún no tiene horarios de atención configurados. Elige una especialidad para ver otros médicos:");
         }
 
-        if ($conversacion->dato('turno')) {
-            return $this->resumen($conversacion);
+        if (! $conversacion->dato('turno')) {
+            return $this->buscarTurno($conversacion, $medico, $intro);
         }
 
-        return $this->buscarTurno($conversacion, $medico, $intro);
+        if (! $conversacion->dato('paciente_id')) {
+            return $this->pedirDni($conversacion, $intro);
+        }
+
+        return $this->resumen($conversacion, $intro);
     }
 
+    // Último dato antes del resumen: quién es el paciente
+    private function pedirDni(Conversacion $conversacion, string $intro): Respuesta
+    {
+        [$fecha, $inicio] = $conversacion->dato('turno');
+        $conversacion->irA('dni');
+
+        return new Respuesta("{$intro}Para reservar el ".date('d/m/Y', strtotime($fecha)).' a las '.date('g:i A', strtotime($inicio)).', escribe tu número de DNI (8 dígitos).');
+    }
+
+    // Si en vez del DNI escribe otro dato ("mejor a las 11"), se corrige la elección
     private function recibirDni(Conversacion $conversacion, Entidades $entidades): Respuesta
     {
-        $this->aplicar($conversacion, $entidades);
+        if (! $entidades->dni && $this->aplicar($conversacion, $entidades)) {
+            return $this->avanzar($conversacion, 'Perfecto, actualicé los datos.');
+        }
 
         return $this->identificar($conversacion, $entidades->dni);
     }
@@ -292,7 +310,7 @@ class AgendarCita implements Ejecutor
             if ($turno = DisponibilidadService::esTurnoValido($medico, $fecha, "{$hora}:00", $excluir)) {
                 $conversacion->guardar(['turno' => [$fecha, $turno['inicio'], $turno['fin']]]);
 
-                return $this->resumen($conversacion);
+                return $this->avanzar($conversacion, trim($intro));
             }
 
             return $this->ofrecerAlternativas($conversacion, $medico, $fecha, "{$hora}:00", $intro.'El '.date('d/m/Y', strtotime($fecha)).' a las '.date('g:i A', strtotime($hora))." no está disponible con el Dr. {$medico->apellidos}.");
@@ -314,7 +332,7 @@ class AgendarCita implements Ejecutor
                     if ($turno['inicio'] === "{$hora}:00") {
                         $conversacion->guardar(['turno' => [$dia, $turno['inicio'], $turno['fin']]]);
 
-                        return $this->resumen($conversacion);
+                        return $this->avanzar($conversacion, trim($intro));
                     }
                 }
             }
@@ -348,17 +366,17 @@ class AgendarCita implements Ejecutor
         $conversacion->olvidar('horarios', 'opciones');
         $conversacion->guardar(['turno' => [$fecha, $inicio, $fin]]);
 
-        return $this->resumen($conversacion);
+        return $this->avanzar($conversacion);
     }
 
-    private function resumen(Conversacion $conversacion): Respuesta
+    private function resumen(Conversacion $conversacion, string $intro = ''): Respuesta
     {
         [$fecha, $inicio] = $conversacion->dato('turno');
         $medico = Medico::with('especialidad')->find($conversacion->dato('medico_id'));
         $conversacion->irA('confirmando');
 
         $lineas = [
-            $conversacion->dato('cita_a_reprogramar') ? 'Revisa los nuevos datos de tu cita:' : 'Revisa los datos de tu cita:',
+            $intro.($conversacion->dato('cita_a_reprogramar') ? 'Revisa los nuevos datos de tu cita:' : 'Revisa los datos de tu cita:'),
             "🩺 Especialidad: {$medico->especialidad->nombre}",
             "👨‍⚕️ Médico: Dr(a). {$medico->nombres} {$medico->apellidos}",
             '📅 Fecha: '.ucfirst(Carbon::parse($fecha)->translatedFormat('l d/m/Y')),

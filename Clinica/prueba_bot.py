@@ -1,38 +1,30 @@
-import pickle
-from preprocesamiento import limpiar_texto
+"""Prueba del motor NLP en consola: muestra la intención (BETO), la confianza y las entidades.
 
-print("Cargando el cerebro del chatbot...")
+Uso (desde Clinica/):  python prueba_bot.py
+"""
 
-# 1. Cargamos las herramientas entrenadas
-with open('vectorizador.pkl', 'rb') as f:
-    vectorizador = pickle.load(f)
-    
-with open('modelo_chatbot.pkl', 'rb') as f:
-    modelo = pickle.load(f)
+from datetime import date
+
+import api_chatbot
+
+print("Cargando el modelo BETO...")
+api_chatbot.cargar_modelo()
+if api_chatbot.estado["modelo"] is None:
+    raise SystemExit(api_chatbot.estado["error"])
 
 print("¡Chatbot listo! Escribe 'salir' para terminar.\n")
 print("-" * 50)
 
-# 2. Bucle infinito para chatear
 while True:
     mensaje = input("Tú (Paciente): ")
-    
-    if mensaje.lower() == 'salir':
+    if mensaje.lower() == "salir":
         print("Chat finalizado.")
         break
-        
-    # 3. Limpiamos el texto usando la herramienta que creaste primero
-    texto_limpio = limpiar_texto(mensaje)
-    frase_procesada = " ".join(texto_limpio)
-    
-    # Si el mensaje quedó vacío tras la limpieza (ej. el usuario solo escribió "el la")
-    if not frase_procesada:
-        print("Chatbot: No logré entender la intención. ¿Puedes reformularlo?")
-        continue
 
-    # 4. Convertimos el texto a números y predecimos
-    vector = vectorizador.transform([frase_procesada])
-    intencion_predicha = modelo.predict(vector)[0]
-    
-    print(f"-> [Intención detectada por la IA]: {intencion_predicha}")
+    candidatas = api_chatbot.clasificar(mensaje)
+    entidades = api_chatbot.extractor.extraer(mensaje, date.today())["entidades"]
+
+    print(f"-> Intención: {candidatas[0]['intencion']} ({candidatas[0]['confianza']:.0%})")
+    print("   Otras: " + ", ".join(f"{c['intencion']} ({c['confianza']:.0%})" for c in candidatas[1:3]))
+    print("   Entidades: " + (", ".join(f"{k}={v['nombre'] if isinstance(v, dict) else v}" for k, v in entidades.items() if v) or "ninguna"))
     print("-" * 50)

@@ -1,0 +1,64 @@
+[
+  {
+    "fecha": "2026-11-22T07:48:58",
+    "nota": "Iteración 1: corpus v2 (8 intenciones, 352 frases); primer fine-tuning de BETO",
+    "frases_corpus": 352,
+    "beto": {
+      "accuracy": 0.9437,
+      "f1_macro": 0.9229,
+      "accuracy_nuevas": 0.9688
+    },
+    "linearsvc": {
+      "accuracy": 0.7183,
+      "f1_macro": 0.7098,
+      "accuracy_nuevas": 0.875
+    }
+  },
+  {
+    "fecha": "2026-11-22T07:52:22",
+    "nota": "Iteración 2: +23 frases para reforzar derivar_recepcion (horario, ubicación, pagos), consultar_agenda_medico y saludo",
+    "frases_corpus": 375,
+    "beto": {
+      "accuracy": 0.9718,
+      "f1_macro": 0.9665,
+      "accuracy_nuevas": 0.9688
+    },
+    "linearsvc": {
+      "accuracy": 0.7465,
+      "f1_macro": 0.7525,
+      "accuracy_nuevas": 0.875
+    }
+  },
+  {
+    "fecha": "2026-11-22T07:54:57",
+    "nota": "Iteración 3: +9 frases que contrastan 'atiendo' (agenda del médico) con 'atiende' (horario de la clínica)",
+    "frases_corpus": 384,
+    "beto": {
+      "accuracy": 0.9859,
+      "f1_macro": 0.9861,
+      "accuracy_nuevas": 1.0
+    },
+    "linearsvc": {
+      "accuracy": 0.7465,
+      "f1_macro": 0.7525,
+      "accuracy_nuevas": 0.875
+    }
+  },
+  {
+    "fecha": "2026-11-22T07:56:18",
+    "nota": "Evaluación final del modelo de la iteración 3 con 24 frases de control (sin reentrenar)",
+    "frases_corpus": 384,
+    "beto": {
+      "accuracy": 0.9859,
+      "f1_macro": 0.9861,
+      "accuracy_nuevas": 1.0,
+      "accuracy_control": 0.9583
+    },
+    "linearsvc": {
+      "accuracy": 0.7465,
+      "f1_macro": 0.7525,
+      "accuracy_nuevas": 0.875,
+      "accuracy_control": 0.8333
+    }
+  }
+]

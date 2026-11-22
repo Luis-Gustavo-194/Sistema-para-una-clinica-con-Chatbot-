@@ -51,7 +51,9 @@ class EntidadesTest extends TestCase
 
     public function test_dni_inexistente_ofrece_el_registro_y_deja_reintentar(): void
     {
-        $this->chat('quiero una cita');
+        $r = $this->chat('quiero una cita con la dra ríos mañana a las 10');
+        $this->assertStringContainsString('Para reservar el 17/11/2026 a las 10:00 AM, escribe tu número de DNI', $r['respuesta']);
+
         $r = $this->chat('99999999');
 
         $this->assertStringContainsString('No encontré ningún paciente registrado con el DNI 99999999', $r['respuesta']);
@@ -62,7 +64,15 @@ class EntidadesTest extends TestCase
         $this->assertStringContainsString('no parece un DNI válido', $r['respuesta']);
 
         $r = $this->chat('11111111');
-        $this->assertStringContainsString('¡Hola Juan!', $r['respuesta']);
+        $this->assertStringContainsString('¡Hola Juan! Te encontré en el sistema. Revisa los datos de tu cita', $r['respuesta']);
+    }
+
+    public function test_un_dni_inexistente_en_el_primer_mensaje_se_vuelve_a_pedir_antes_del_resumen(): void
+    {
+        $r = $this->chat('quiero una cita con la dra ríos mañana a las 10, dni 99999999');
+
+        $this->assertStringContainsString('No encontré un paciente con el DNI 99999999', $r['respuesta']);
+        $this->assertStringContainsString('escribe tu número de DNI', $r['respuesta']);
     }
 
     public function test_reconoce_la_especialidad_sin_tildes_o_abreviada(): void
