@@ -60,5 +60,22 @@
       "accuracy_nuevas": 0.875,
       "accuracy_control": 0.8333
     }
+  },
+  {
+    "fecha": "2026-12-09T15:08:29",
+    "nota": "Iteración 4: +14 frases (recepcionista, recepción, dirección y ubicación de la clínica) para derivar_recepcion; +3 frases nuevas de prueba",
+    "frases_corpus": 398,
+    "beto": {
+      "accuracy": 0.9859,
+      "f1_macro": 0.9861,
+      "accuracy_nuevas": 1.0,
+      "accuracy_control": 1.0
+    },
+    "linearsvc": {
+      "accuracy": 0.7465,
+      "f1_macro": 0.7525,
+      "accuracy_nuevas": 0.8857,
+      "accuracy_control": 0.8333
+    }
   }
 ]

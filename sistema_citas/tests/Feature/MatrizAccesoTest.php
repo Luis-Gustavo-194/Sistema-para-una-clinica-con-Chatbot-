@@ -28,6 +28,10 @@ class MatrizAccesoTest extends TestCase
         '/recepcion/pacientes/create' => ['recepcionista', 'administrador'],
         '/recepcion/pacientes/{paciente}/citas/create' => ['recepcionista', 'administrador'],
         '/admin/auditoria' => ['administrador'],
+        '/admin/reportes' => ['administrador'],
+        '/admin/reportes/exportar' => ['administrador'],
+        '/recepcion/panel' => ['recepcionista', 'administrador'],
+        '/recepcion/panel?fragmento=1' => ['recepcionista', 'administrador'],
         '/admin/clinica' => ['administrador'],
         '/admin/medicos/{medico}/horarios' => ['administrador'],
         // Público: cualquiera entra, con o sin sesión
@@ -86,9 +90,9 @@ class MatrizAccesoTest extends TestCase
         }
     }
 
-    public function test_el_login_lleva_a_la_recepcionista_a_su_modulo(): void
+    public function test_el_login_lleva_a_la_recepcionista_a_su_panel_del_dia(): void
     {
         $this->post('/login', ['correo' => 'recepcion@x.com', 'contrasena' => 'secreto123'])
-            ->assertRedirect('/recepcion/pacientes');
+            ->assertRedirect('/recepcion/panel');
     }
 }

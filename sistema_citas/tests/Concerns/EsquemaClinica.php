@@ -83,6 +83,7 @@ trait EsquemaClinica
             $t->unsignedTinyInteger('turno_activo')->nullable()->storedAs("CASE WHEN estado IS NULL OR estado <> 'Cancelada' THEN 1 END");
             $t->timestamps();
             $t->unique(['medico_id', 'fecha', 'hora_inicio', 'turno_activo'], 'citas_turno_unico');
+            $t->index(['fecha', 'estado'], 'citas_fecha_estado_index');
         });
         Schema::create('historias_clinicas', function (Blueprint $t) {
             $t->id();

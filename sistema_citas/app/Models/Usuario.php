@@ -98,7 +98,7 @@ class Usuario extends Authenticatable
             Rol::ADMINISTRADOR => '/admin/dashboard',
             Rol::MEDICO => '/dashboard-medico',
             Rol::PACIENTE => '/paciente',
-            Rol::RECEPCIONISTA => '/recepcion/pacientes',
+            Rol::RECEPCIONISTA => '/recepcion/panel',
             default => '/',
         };
     }

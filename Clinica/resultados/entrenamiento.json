@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-22T07:54:47",
+  "fecha": "2026-12-09T15:08:05",
   "modelo_base": "dccuchile/bert-base-spanish-wwm-cased",
   "intenciones": [
     "saludo",
@@ -26,62 +26,56 @@
     "transformers": "5.24.0"
   },
   "frases": {
-    "total": 384,
-    "entrenamiento": 281,
-    "validacion": 32,
+    "total": 398,
+    "entrenamiento": 294,
+    "validacion": 33,
     "prueba": 71
   },
-  "mejor_epoca": 5,
-  "mejor_f1_macro_validacion": 0.9127,
-  "duracion_segundos": 110.1,
+  "mejor_epoca": 4,
+  "mejor_f1_macro_validacion": 0.9765,
+  "duracion_segundos": 91.5,
   "historial": [
     {
       "epoca": 1,
-      "perdida_entrenamiento": 1.9981,
-      "f1_macro_validacion": 0.4017,
-      "accuracy_validacion": 0.4688
+      "perdida_entrenamiento": 2.0028,
+      "f1_macro_validacion": 0.4473,
+      "accuracy_validacion": 0.5758
     },
     {
       "epoca": 2,
-      "perdida_entrenamiento": 1.2992,
-      "f1_macro_validacion": 0.8537,
-      "accuracy_validacion": 0.8438
+      "perdida_entrenamiento": 1.2949,
+      "f1_macro_validacion": 0.8994,
+      "accuracy_validacion": 0.8788
     },
     {
       "epoca": 3,
-      "perdida_entrenamiento": 0.5653,
-      "f1_macro_validacion": 0.8187,
-      "accuracy_validacion": 0.8125
+      "perdida_entrenamiento": 0.5225,
+      "f1_macro_validacion": 0.9416,
+      "accuracy_validacion": 0.9394
     },
     {
       "epoca": 4,
-      "perdida_entrenamiento": 0.2052,
-      "f1_macro_validacion": 0.8857,
-      "accuracy_validacion": 0.9062
+      "perdida_entrenamiento": 0.1721,
+      "f1_macro_validacion": 0.9765,
+      "accuracy_validacion": 0.9697
     },
     {
       "epoca": 5,
-      "perdida_entrenamiento": 0.0604,
-      "f1_macro_validacion": 0.9127,
-      "accuracy_validacion": 0.9375
+      "perdida_entrenamiento": 0.046,
+      "f1_macro_validacion": 0.9765,
+      "accuracy_validacion": 0.9697
     },
     {
       "epoca": 6,
-      "perdida_entrenamiento": 0.0255,
-      "f1_macro_validacion": 0.8857,
-      "accuracy_validacion": 0.9062
+      "perdida_entrenamiento": 0.0213,
+      "f1_macro_validacion": 0.9765,
+      "accuracy_validacion": 0.9697
     },
     {
       "epoca": 7,
-      "perdida_entrenamiento": 0.017,
-      "f1_macro_validacion": 0.9127,
-      "accuracy_validacion": 0.9375
-    },
-    {
-      "epoca": 8,
-      "perdida_entrenamiento": 0.0142,
-      "f1_macro_validacion": 0.9127,
-      "accuracy_validacion": 0.9375
+      "perdida_entrenamiento": 0.015,
+      "f1_macro_validacion": 0.9765,
+      "accuracy_validacion": 0.9697
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-11-22T07:56:18",
-  "nota": "Evaluación final del modelo de la iteración 3 con 24 frases de control (sin reentrenar)",
+  "fecha": "2026-12-09T15:08:29",
+  "nota": "Iteración 4: +14 frases (recepcionista, recepción, dirección y ubicación de la clínica) para derivar_recepcion; +3 frases nuevas de prueba",
   "intenciones": [
     "saludo",
     "agendar_cita",
@@ -12,10 +12,10 @@
     "derivar_recepcion"
   ],
   "frases": {
-    "corpus": 384,
-    "entrenamiento_80": 313,
+    "corpus": 398,
+    "entrenamiento_80": 327,
     "prueba_20": 71,
-    "nuevas": 32,
+    "nuevas": 35,
     "control": 24,
     "fuera_de_dominio": 12
   },
@@ -170,7 +170,7 @@
         "texto": "¿puedo programar un chequeo?",
         "real": "agendar_cita",
         "predicha": "derivar_recepcion",
-        "confianza": 0.9322
+        "confianza": 0.5387
       }
     ],
     "nuevas": {
@@ -178,162 +178,155 @@
       "errores": []
     },
     "control": {
-      "accuracy": 0.9583,
-      "errores": [
-        {
-          "texto": "¿me podrían reservar una consulta con oftalmología?",
-          "real": "agendar_cita",
-          "predicha": "consultar_especialidades",
-          "confianza": 0.4305
-        }
-      ]
+      "accuracy": 1.0,
+      "errores": []
     },
     "confianza_fuera_de_dominio": [
       {
         "texto": "¿cuál es la capital de Francia?",
         "intencion": "derivar_recepcion",
-        "confianza": 0.9186
+        "confianza": 0.887
       },
       {
         "texto": "cuéntame un chiste",
         "intencion": "derivar_recepcion",
-        "confianza": 0.716
+        "confianza": 0.5024
       },
       {
         "texto": "¿quién ganó el partido de ayer?",
         "intencion": "derivar_recepcion",
-        "confianza": 0.6716
+        "confianza": 0.666
       },
       {
         "texto": "recomiéndame una película",
-        "intencion": "derivar_recepcion",
-        "confianza": 0.8424
+        "intencion": "agendar_cita",
+        "confianza": 0.5601
       },
       {
         "texto": "¿cómo se prepara un ceviche?",
         "intencion": "derivar_recepcion",
-        "confianza": 0.9489
+        "confianza": 0.7423
       },
       {
         "texto": "asdfgh qwerty",
         "intencion": "saludo",
-        "confianza": 0.658
+        "confianza": 0.5194
       },
       {
         "texto": "¿qué clima hará mañana?",
         "intencion": "derivar_recepcion",
-        "confianza": 0.6746
+        "confianza": 0.4892
       },
       {
         "texto": "me gusta el color azul",
         "intencion": "derivar_recepcion",
-        "confianza": 0.4495
+        "confianza": 0.4569
       },
       {
         "texto": "¿cuánto es 2 más 2?",
         "intencion": "derivar_recepcion",
-        "confianza": 0.9391
+        "confianza": 0.881
       },
       {
         "texto": "quiero comprar un celular",
         "intencion": "derivar_recepcion",
-        "confianza": 0.9637
+        "confianza": 0.7556
       },
       {
         "texto": "¿dónde puedo estudiar inglés?",
-        "intencion": "derivar_recepcion",
-        "confianza": 0.7249
+        "intencion": "consultar_especialidades",
+        "confianza": 0.6424
       },
       {
         "texto": "toca una canción",
         "intencion": "agendar_cita",
-        "confianza": 0.5942
+        "confianza": 0.3718
       }
     ],
     "umbral": [
       {
         "umbral": 0.3,
         "cobertura": 1.0,
-        "precision_aceptadas": 0.9903,
+        "precision_aceptadas": 0.9906,
         "fuera_de_dominio_rechazadas": 0.0
       },
       {
         "umbral": 0.35,
         "cobertura": 1.0,
-        "precision_aceptadas": 0.9903,
+        "precision_aceptadas": 0.9906,
         "fuera_de_dominio_rechazadas": 0.0
       },
       {
         "umbral": 0.4,
         "cobertura": 1.0,
-        "precision_aceptadas": 0.9903,
-        "fuera_de_dominio_rechazadas": 0.0
+        "precision_aceptadas": 0.9906,
+        "fuera_de_dominio_rechazadas": 0.0833
       },
       {
         "umbral": 0.45,
         "cobertura": 1.0,
-        "precision_aceptadas": 0.9903,
+        "precision_aceptadas": 0.9906,
         "fuera_de_dominio_rechazadas": 0.0833
       },
       {
         "umbral": 0.5,
-        "cobertura": 0.9903,
-        "precision_aceptadas": 0.9902,
-        "fuera_de_dominio_rechazadas": 0.0833
+        "cobertura": 1.0,
+        "precision_aceptadas": 0.9906,
+        "fuera_de_dominio_rechazadas": 0.25
       },
       {
         "umbral": 0.55,
-        "cobertura": 0.9806,
-        "precision_aceptadas": 0.9901,
-        "fuera_de_dominio_rechazadas": 0.0833
-      },
-      {
-        "umbral": 0.6,
-        "cobertura": 0.9806,
-        "precision_aceptadas": 0.9901,
-        "fuera_de_dominio_rechazadas": 0.1667
-      },
-      {
-        "umbral": 0.65,
-        "cobertura": 0.9806,
-        "precision_aceptadas": 0.9901,
-        "fuera_de_dominio_rechazadas": 0.1667
-      },
-      {
-        "umbral": 0.7,
-        "cobertura": 0.9709,
-        "precision_aceptadas": 0.99,
+        "cobertura": 0.9906,
+        "precision_aceptadas": 1.0,
         "fuera_de_dominio_rechazadas": 0.4167
       },
       {
-        "umbral": 0.75,
-        "cobertura": 0.9515,
-        "precision_aceptadas": 0.9898,
+        "umbral": 0.6,
+        "cobertura": 0.9811,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.5
+      },
+      {
+        "umbral": 0.65,
+        "cobertura": 0.9717,
+        "precision_aceptadas": 1.0,
         "fuera_de_dominio_rechazadas": 0.5833
+      },
+      {
+        "umbral": 0.7,
+        "cobertura": 0.9623,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.6667
+      },
+      {
+        "umbral": 0.75,
+        "cobertura": 0.9528,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.75
       },
       {
         "umbral": 0.8,
-        "cobertura": 0.9417,
-        "precision_aceptadas": 0.9897,
-        "fuera_de_dominio_rechazadas": 0.5833
+        "cobertura": 0.9245,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.8333
       },
       {
         "umbral": 0.85,
-        "cobertura": 0.932,
-        "precision_aceptadas": 0.9896,
-        "fuera_de_dominio_rechazadas": 0.6667
+        "cobertura": 0.9057,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 0.8333
       },
       {
         "umbral": 0.9,
-        "cobertura": 0.932,
-        "precision_aceptadas": 0.9896,
-        "fuera_de_dominio_rechazadas": 0.6667
+        "cobertura": 0.8019,
+        "precision_aceptadas": 1.0,
+        "fuera_de_dominio_rechazadas": 1.0
       },
       {
         "umbral": 0.95,
-        "cobertura": 0.835,
+        "cobertura": 0.3868,
         "precision_aceptadas": 1.0,
-        "fuera_de_dominio_rechazadas": 0.9167
+        "fuera_de_dominio_rechazadas": 1.0
       }
     ],
     "franja_aclaracion": [
@@ -369,15 +362,15 @@
       },
       {
         "umbral_aclaracion": 0.5,
-        "frases_en_franja": 1,
+        "frases_en_franja": 2,
         "correcta_entre_2_opciones": 1.0
       }
     ],
     "latencia": {
       "frases": 71,
-      "p50_ms": 20.3,
-      "p95_ms": 33.1,
-      "max_ms": 47.8,
+      "p50_ms": 26.4,
+      "p95_ms": 36.3,
+      "max_ms": 41.0,
       "hilos_cpu": 10
     }
   },
@@ -620,7 +613,7 @@
       }
     ],
     "nuevas": {
-      "accuracy": 0.875,
+      "accuracy": 0.8857,
       "errores": [
         {
           "texto": "buenas, ¿qué tal todo?",
@@ -673,14 +666,14 @@
   "entidades_frases_nuevas": {
     "frases": 14,
     "entidades_esperadas": 18,
-    "exactitud": 1.0,
+    "exactitud": 0.5556,
     "por_tipo": {
       "dni": {
         "aciertos": 1,
         "total": 1
       },
       "especialidad": {
-        "aciertos": 6,
+        "aciertos": 0,
         "total": 6
       },
       "fecha": {
@@ -692,10 +685,59 @@
         "total": 2
       },
       "medico": {
-        "aciertos": 2,
+        "aciertos": 0,
         "total": 2
       }
     },
-    "fallos": []
+    "fallos": [
+      {
+        "texto": "quisiera que me den una cita con el dermatólogo el jueves a las 11",
+        "tipo": "especialidad",
+        "esperado": "Dermatología",
+        "obtenido": null
+      },
+      {
+        "texto": "me gustaría separar un turno con la Dra. Carmen Flores",
+        "tipo": "medico",
+        "esperado": "Carmen Flores Díaz",
+        "obtenido": null
+      },
+      {
+        "texto": "mi hijo necesita ver al pediatra, mi dni es 47852369",
+        "tipo": "especialidad",
+        "esperado": "Pediatría",
+        "obtenido": null
+      },
+      {
+        "texto": "tengo dolor de muelas, quiero ir al dentista mañana",
+        "tipo": "especialidad",
+        "esperado": "Odontología",
+        "obtenido": null
+      },
+      {
+        "texto": "ya no iré con el Dr. Perez, cancélenla",
+        "tipo": "medico",
+        "esperado": "Carlos Perez",
+        "obtenido": null
+      },
+      {
+        "texto": "necesito cambiar mi cita de oftalmología a otra hora",
+        "tipo": "especialidad",
+        "esperado": "Oftalmología",
+        "obtenido": null
+      },
+      {
+        "texto": "¿hay algún oculista?",
+        "tipo": "especialidad",
+        "esperado": "Oftalmología",
+        "obtenido": null
+      },
+      {
+        "texto": "¿cuentan con dermatología en el hospital?",
+        "tipo": "especialidad",
+        "esperado": "Dermatología",
+        "obtenido": null
+      }
+    ]
   }
 }

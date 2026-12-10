@@ -3,6 +3,7 @@
 @php
     $esAdmin = (int) Auth::user()->rol_id === \App\Models\Rol::ADMINISTRADOR;
     $menu = [
+        ['ruta' => 'recepcion.panel', 'activo' => 'recepcion.panel', 'icono' => 'calendario', 'texto' => 'Panel del día'],
         ['ruta' => 'recepcion.pacientes.index', 'activo' => ['recepcion.pacientes.index', 'recepcion.pacientes.show', 'recepcion.pacientes.edit'], 'icono' => 'buscar', 'texto' => 'Buscar pacientes'],
         ['ruta' => 'recepcion.pacientes.create', 'activo' => 'recepcion.pacientes.create', 'icono' => 'mas', 'texto' => 'Registrar paciente'],
     ];
@@ -14,7 +15,7 @@
     }
     $rolNombre = $esAdmin ? 'Administrador' : 'Recepcionista';
     $usuarioNombre = Auth::user()->correo;
-    $inicioUrl = $esAdmin ? route('admin.dashboard') : route('recepcion.pacientes.index');
+    $inicioUrl = $esAdmin ? route('admin.dashboard') : route('recepcion.panel');
     $saludoChat = null;
 @endphp
 

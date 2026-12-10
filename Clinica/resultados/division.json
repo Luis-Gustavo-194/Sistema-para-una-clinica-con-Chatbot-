@@ -1,8 +1,8 @@
 {
   "semilla": 42,
   "tamanos": {
-    "entrenamiento": 281,
-    "validacion": 32,
+    "entrenamiento": 294,
+    "validacion": 33,
     "prueba": 71
   },
   "entrenamiento": [
@@ -23,11 +23,15 @@
       "intencion": "saludo"
     },
     {
+      "texto": "hey",
+      "intencion": "saludo"
+    },
+    {
       "texto": "holi",
       "intencion": "saludo"
     },
     {
-      "texto": "hola, ¿qué tal?",
+      "texto": "holaaa",
       "intencion": "saludo"
     },
     {
@@ -459,14 +463,6 @@
       "intencion": "cancelar_cita"
     },
     {
-      "texto": "necesito cambiar la fecha de mi cita",
-      "intencion": "reprogramar_cita"
-    },
-    {
-      "texto": "deseo mover mi consulta para otro día",
-      "intencion": "reprogramar_cita"
-    },
-    {
       "texto": "¿puedo cambiar el horario de mi atención?",
       "intencion": "reprogramar_cita"
     },
@@ -480,6 +476,10 @@
     },
     {
       "texto": "quiero atrasar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar día de cita",
       "intencion": "reprogramar_cita"
     },
     {
@@ -515,15 +515,19 @@
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "modificar fecha de consulta",
-      "intencion": "reprogramar_cita"
-    },
-    {
       "texto": "necesito reubicar mi turno",
       "intencion": "reprogramar_cita"
     },
     {
       "texto": "adelantar mi turno",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "cambiar mi hora de atención",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "modificar los datos de mi cita",
       "intencion": "reprogramar_cita"
     },
     {
@@ -547,10 +551,6 @@
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "me confundí de día, quiero cambiar la cita",
-      "intencion": "reprogramar_cita"
-    },
-    {
       "texto": "reagendar mi cita",
       "intencion": "reprogramar_cita"
     },
@@ -568,6 +568,10 @@
     },
     {
       "texto": "quiero adelantar mi consulta",
+      "intencion": "reprogramar_cita"
+    },
+    {
+      "texto": "mover mi turno para la mañana",
       "intencion": "reprogramar_cita"
     },
     {
@@ -627,6 +631,10 @@
       "intencion": "consultar_especialidades"
     },
     {
+      "texto": "¿qué servicios médicos ofrecen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
       "texto": "ver lista de especialidades",
       "intencion": "consultar_especialidades"
     },
@@ -647,11 +655,11 @@
       "intencion": "consultar_especialidades"
     },
     {
-      "texto": "especialidades que brindan",
+      "texto": "quiero ver qué doctores trabajan ahí",
       "intencion": "consultar_especialidades"
     },
     {
-      "texto": "¿hay consultorio de oftalmología?",
+      "texto": "especialidades que brindan",
       "intencion": "consultar_especialidades"
     },
     {
@@ -703,10 +711,6 @@
       "intencion": "consultar_especialidades"
     },
     {
-      "texto": "médicos disponibles en la clínica",
-      "intencion": "consultar_especialidades"
-    },
-    {
       "texto": "¿tienen pediatra?",
       "intencion": "consultar_especialidades"
     },
@@ -720,6 +724,14 @@
     },
     {
       "texto": "¿qué especialidades ofrecen?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "¿qué especialidades tiene la clínica?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "especialidades del hospital",
       "intencion": "consultar_especialidades"
     },
     {
@@ -907,6 +919,10 @@
       "intencion": "despedida"
     },
     {
+      "texto": "gracias, eso es todo",
+      "intencion": "despedida"
+    },
+    {
       "texto": "muchas gracias por tu ayuda",
       "intencion": "despedida"
     },
@@ -924,6 +940,10 @@
     },
     {
       "texto": "hasta pronto",
+      "intencion": "despedida"
+    },
+    {
+      "texto": "que tengas un buen día",
       "intencion": "despedida"
     },
     {
@@ -951,14 +971,6 @@
       "intencion": "despedida"
     },
     {
-      "texto": "nos vemos luego",
-      "intencion": "despedida"
-    },
-    {
-      "texto": "adiós y gracias",
-      "intencion": "despedida"
-    },
-    {
       "texto": "ya está, gracias",
       "intencion": "despedida"
     },
@@ -983,6 +995,10 @@
       "intencion": "derivar_recepcion"
     },
     {
+      "texto": "quiero hablar con un operador",
+      "intencion": "derivar_recepcion"
+    },
+    {
       "texto": "pásame con alguien de la clínica",
       "intencion": "derivar_recepcion"
     },
@@ -991,7 +1007,15 @@
       "intencion": "derivar_recepcion"
     },
     {
+      "texto": "quiero llamar a la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
       "texto": "necesito que me atienda una persona real",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "no me entiendes, quiero un asesor",
       "intencion": "derivar_recepcion"
     },
     {
@@ -1016,10 +1040,6 @@
     },
     {
       "texto": "el bot no me ayuda, quiero hablar con alguien",
-      "intencion": "derivar_recepcion"
-    },
-    {
-      "texto": "quiero comunicarme con admisión",
       "intencion": "derivar_recepcion"
     },
     {
@@ -1055,10 +1075,6 @@
       "intencion": "derivar_recepcion"
     },
     {
-      "texto": "quiero hablar con un encargado",
-      "intencion": "derivar_recepcion"
-    },
-    {
       "texto": "atención al cliente",
       "intencion": "derivar_recepcion"
     },
@@ -1087,10 +1103,6 @@
       "intencion": "derivar_recepcion"
     },
     {
-      "texto": "¿qué formas de pago aceptan?",
-      "intencion": "derivar_recepcion"
-    },
-    {
       "texto": "¿puedo pagar con tarjeta?",
       "intencion": "derivar_recepcion"
     },
@@ -1115,6 +1127,10 @@
       "intencion": "derivar_recepcion"
     },
     {
+      "texto": "quiero dejar una queja",
+      "intencion": "derivar_recepcion"
+    },
+    {
       "texto": "conéctame con un agente",
       "intencion": "derivar_recepcion"
     },
@@ -1129,6 +1145,42 @@
     {
       "texto": "¿hasta qué hora atienden en admisión?",
       "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "pásame con la recepcionista",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero ir a recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "número de recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "hablar con admisión",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "dirección de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "ubicación de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿en qué calle queda la clínica?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿dónde se encuentra el hospital?",
+      "intencion": "derivar_recepcion"
     }
   ],
   "validacion": [
@@ -1137,11 +1189,7 @@
       "intencion": "saludo"
     },
     {
-      "texto": "hey",
-      "intencion": "saludo"
-    },
-    {
-      "texto": "holaaa",
+      "texto": "hola, ¿qué tal?",
       "intencion": "saludo"
     },
     {
@@ -1189,31 +1237,31 @@
       "intencion": "cancelar_cita"
     },
     {
-      "texto": "cambiar día de cita",
+      "texto": "necesito cambiar la fecha de mi cita",
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "cambiar mi hora de atención",
+      "texto": "deseo mover mi consulta para otro día",
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "modificar los datos de mi cita",
+      "texto": "modificar fecha de consulta",
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "mover mi turno para la mañana",
+      "texto": "me confundí de día, quiero cambiar la cita",
       "intencion": "reprogramar_cita"
     },
     {
-      "texto": "¿qué servicios médicos ofrecen?",
-      "intencion": "consultar_especialidades"
-    },
-    {
-      "texto": "quiero ver qué doctores trabajan ahí",
+      "texto": "¿hay consultorio de oftalmología?",
       "intencion": "consultar_especialidades"
     },
     {
       "texto": "¿qué médicos trabajan en la clínica?",
+      "intencion": "consultar_especialidades"
+    },
+    {
+      "texto": "médicos disponibles en la clínica",
       "intencion": "consultar_especialidades"
     },
     {
@@ -1237,27 +1285,35 @@
       "intencion": "consultar_agenda_medico"
     },
     {
-      "texto": "gracias, eso es todo",
+      "texto": "nos vemos luego",
       "intencion": "despedida"
     },
     {
-      "texto": "que tengas un buen día",
+      "texto": "adiós y gracias",
       "intencion": "despedida"
     },
     {
-      "texto": "quiero hablar con un operador",
+      "texto": "quiero comunicarme con admisión",
       "intencion": "derivar_recepcion"
     },
     {
-      "texto": "quiero llamar a la clínica",
+      "texto": "quiero hablar con un encargado",
       "intencion": "derivar_recepcion"
     },
     {
-      "texto": "no me entiendes, quiero un asesor",
+      "texto": "¿qué formas de pago aceptan?",
       "intencion": "derivar_recepcion"
     },
     {
-      "texto": "quiero dejar una queja",
+      "texto": "recepcionista",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "necesito la dirección de la clínica",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es la dirección del hospital?",
       "intencion": "derivar_recepcion"
     }
   ],

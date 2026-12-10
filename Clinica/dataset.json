@@ -1504,6 +1504,14 @@
         {
           "texto": "¿qué médicos tienen?",
           "entidades": []
+        },
+        {
+          "texto": "¿qué especialidades tiene la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "especialidades del hospital",
+          "entidades": []
         }
       ]
     },
@@ -2201,6 +2209,54 @@
         },
         {
           "texto": "¿hasta qué hora atienden en admisión?",
+          "entidades": []
+        },
+        {
+          "texto": "recepcionista",
+          "entidades": []
+        },
+        {
+          "texto": "recepción",
+          "entidades": []
+        },
+        {
+          "texto": "pásame con la recepcionista",
+          "entidades": []
+        },
+        {
+          "texto": "quiero ir a recepción",
+          "entidades": []
+        },
+        {
+          "texto": "número de recepción",
+          "entidades": []
+        },
+        {
+          "texto": "hablar con admisión",
+          "entidades": []
+        },
+        {
+          "texto": "dirección de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "ubicación de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "necesito la dirección de la clínica",
+          "entidades": []
+        },
+        {
+          "texto": "¿en qué calle queda la clínica?",
+          "entidades": []
+        },
+        {
+          "texto": "¿cuál es la dirección del hospital?",
+          "entidades": []
+        },
+        {
+          "texto": "¿dónde se encuentra el hospital?",
           "entidades": []
         }
       ]

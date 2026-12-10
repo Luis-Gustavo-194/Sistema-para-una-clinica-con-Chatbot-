@@ -81,14 +81,23 @@ class ChatbotController extends Controller
         try {
             $interpretacion = $this->intenciones->interpretar($mensaje);
         } catch (MotorNlpNoDisponible $e) {
-            return $this->menu($conversacion, $e->getMessage().' Mientras tanto, puedes elegir una opción:');
+            return DerivarRecepcion::esPedidoExplicito($mensaje)
+                ? $this->ejecutor('derivar_recepcion')->iniciar($conversacion, new Entidades)
+                : $this->menu($conversacion, $e->getMessage().' Mientras tanto, puedes elegir una opción:');
         }
 
-        return match ($interpretacion->decision) {
-            Interpretacion::ACEPTADA => $this->ejecutor($interpretacion->intencion)->iniciar($conversacion, $this->entidades->desdeInterpretacion($interpretacion, $mensaje)),
-            Interpretacion::ACLARAR => $this->aclarar($conversacion, $interpretacion),
-            default => $this->menu($conversacion, 'No logré entender tu solicitud. ¿Podrías escribirlo de otra forma? También puedes elegir una opción:'),
-        };
+        if ($interpretacion->decision === Interpretacion::ACEPTADA) {
+            return $this->ejecutor($interpretacion->intencion)->iniciar($conversacion, $this->entidades->desdeInterpretacion($interpretacion, $mensaje));
+        }
+
+        // BETO no está seguro (p. ej. "recepcionista" sola), pero el pedido de recepción es explícito
+        if (DerivarRecepcion::esPedidoExplicito($mensaje)) {
+            return $this->ejecutor('derivar_recepcion')->iniciar($conversacion, new Entidades);
+        }
+
+        return $interpretacion->decision === Interpretacion::ACLARAR
+            ? $this->aclarar($conversacion, $interpretacion)
+            : $this->menu($conversacion, 'No logré entender tu solicitud. ¿Podrías escribirlo de otra forma? También puedes elegir una opción:');
     }
 
     // Antes de pasar el mensaje al ejecutor se atienden "cancelar", "atrás" y "cambiar X"
@@ -109,6 +118,11 @@ class ChatbotController extends Controller
         $campos = implode('|', array_keys(self::CAMPOS));
         if (preg_match("/^(?:quiero )?(?:cambiar|cambia|corregir|corrige|otro|otra)(?: de| el| la| mi)? ({$campos})$/", $texto, $m)) {
             return $ejecutor->corregir($conversacion, self::CAMPOS[$m[1]]);
+        }
+
+        // HU08: pedir recepción no cierra el trámite; el paciente puede seguir donde se quedó
+        if (DerivarRecepcion::esPedidoExplicito($mensaje)) {
+            return DerivarRecepcion::datosDeContacto('Si prefieres seguir aquí, responde la pregunta anterior o escribe "cancelar".');
         }
 
         return $ejecutor->continuar($conversacion, $mensaje, $this->entidades->extraer($mensaje));

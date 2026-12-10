@@ -24,7 +24,7 @@
 
         {{-- Barra lateral --}}
         <aside x-bind:class="menuAbierto ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-panel text-on-panel transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+               class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-panel text-on-panel transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 print:hidden">
             <div class="flex items-center justify-between px-6 pb-6 pt-7">
                 <a href="{{ $inicioUrl }}" aria-label="Inicio del panel"><x-logo claro compacto /></a>
                 <button type="button" class="text-on-panel lg:hidden" x-on:click="menuAbierto = false" aria-label="Cerrar menú">
@@ -71,14 +71,14 @@
 
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- Barra superior solo en móvil --}}
-            <header class="sticky top-0 z-20 flex items-center gap-3 bg-panel px-4 py-3 text-on-panel lg:hidden">
+            <header class="sticky top-0 z-20 flex items-center gap-3 bg-panel px-4 py-3 text-on-panel lg:hidden print:hidden">
                 <button type="button" x-on:click="menuAbierto = true" aria-label="Abrir menú"><x-icono nombre="menu" class="size-7" /></button>
                 <x-logo claro compacto />
             </header>
 
             <main class="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
                 {{-- Breadcrumb --}}
-                <nav class="mb-3 text-sm text-on-surface" aria-label="Ruta de navegación">
+                <nav class="mb-3 text-sm text-on-surface print:hidden" aria-label="Ruta de navegación">
                     <ol class="flex flex-wrap items-center gap-1.5">
                         <li><a href="{{ $inicioUrl }}" class="font-medium text-on-surface-strong hover:text-primary">Inicio</a></li>
                         <li aria-hidden="true">/</li>
@@ -99,7 +99,7 @@
                         @endif
                     </div>
                     @hasSection('acciones')
-                        <div class="flex flex-wrap items-center gap-2">@yield('acciones')</div>
+                        <div class="flex flex-wrap items-center gap-2 print:hidden">@yield('acciones')</div>
                     @endif
                 </div>
 

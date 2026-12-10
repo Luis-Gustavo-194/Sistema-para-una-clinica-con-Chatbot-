@@ -70,6 +70,8 @@ def test_parse_devuelve_intencion_confianza_candidatas_y_entidades(cliente):
     ("muéstrame mi agenda de hoy", "consultar_agenda_medico"),
     ("gracias, hasta luego", "despedida"),
     ("quiero hablar con una persona de recepción", "derivar_recepcion"),
+    ("recepcionista", "derivar_recepcion"),
+    ("dirección de la clínica", "derivar_recepcion"),
 ])
 def test_clasifica_las_intenciones(cliente, texto, intencion):
     cuerpo = cliente.post("/nlp/parse", json={"texto": texto}).json()

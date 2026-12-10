@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ClinicaController;
 use App\Http\Controllers\Admin\EspecialidadController;
 use App\Http\Controllers\Admin\HorarioMedicoController;
 use App\Http\Controllers\Admin\MedicoController;
+use App\Http\Controllers\Admin\ReporteController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Paciente\PerfilController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\Recepcion\CitaController as RecepcionCitaController;
 use App\Http\Controllers\Recepcion\PacienteController as RecepcionPacienteController;
+use App\Http\Controllers\Recepcion\PanelController as RecepcionPanelController;
 use App\Http\Controllers\RegistroController;
 use App\Models\Rol;
 use Illuminate\Support\Facades\Route;
@@ -121,6 +123,10 @@ Route::middleware(['auth', 'rol:'.Rol::ADMINISTRADOR])->prefix('admin')->name('a
     // Auditoría filtrable: accesos, fallos y acciones (HU17)
     Route::get('/auditoria', [AuditoriaController::class, 'index'])->name('auditoria.index');
 
+    // Reporte de atenciones con filtros combinables y descarga CSV (HU15, HU16)
+    Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
+    Route::get('/reportes/exportar', [ReporteController::class, 'exportar'])->name('reportes.exportar');
+
     // Mantenimiento: horarios de cualquier médico y datos de la clínica
     Route::get('/medicos/{medico}/horarios', [HorarioMedicoController::class, 'edit'])->name('medicos.horarios.edit');
     Route::put('/medicos/{medico}/horarios', [HorarioMedicoController::class, 'update'])->name('medicos.horarios.update');
@@ -132,6 +138,9 @@ Route::middleware(['auth', 'rol:'.Rol::ADMINISTRADOR])->prefix('admin')->name('a
 // RECEPCIÓN (Protegido: Recepcionista y Administrador)
 // ==========================================
 Route::middleware(['auth', 'rol:'.Rol::RECEPCIONISTA.','.Rol::ADMINISTRADOR])->prefix('recepcion')->name('recepcion.')->group(function () {
+    // Panel del día: citas, ocupación de turnos y disponibilidad de los médicos (HU14)
+    Route::get('/panel', [RecepcionPanelController::class, 'index'])->name('panel');
+
     // Búsqueda, ficha, alta y edición de pacientes (HU05, HU06)
     Route::resource('pacientes', RecepcionPacienteController::class)->except('destroy');
 

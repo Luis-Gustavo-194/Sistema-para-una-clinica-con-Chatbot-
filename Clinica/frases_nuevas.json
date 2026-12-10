@@ -175,6 +175,18 @@
     {
       "texto": "¿cuánto me cobrarían por la consulta?",
       "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "quiero hablar con la señorita de recepción",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿cuál es la ubicación del hospital?",
+      "intencion": "derivar_recepcion"
+    },
+    {
+      "texto": "¿me pasas con admisión, por favor?",
+      "intencion": "derivar_recepcion"
     }
   ],
   "fuera_de_dominio": [

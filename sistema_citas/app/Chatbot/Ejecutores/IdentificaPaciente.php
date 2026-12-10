@@ -27,7 +27,7 @@ trait IdentificaPaciente
     protected function buscarPaciente(?string $dni): Paciente|Respuesta
     {
         if (! $dni) {
-            return new Respuesta('Ese no parece un DNI válido. Escribe solo los 8 números.');
+            return new Respuesta('Ese no parece un DNI válido. Escribe solo los 8 números, "cancelar" para salir o "recepción" si prefieres hablar con una persona.');
         }
 
         return Paciente::where('dni', $dni)->first() ?? Respuesta::enlace(
